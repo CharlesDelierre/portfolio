@@ -3,26 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charles DELIERRE - Specialist en Pédagogie Universitaire & Ingénierie de Formation</title>
-    <meta name="description" content="Portfolio professionnel de Charles Delierre - Expert en ingénierie pédagogique, accompagnement à la pédagogie universitaire et coopération internationale.">
+    <title>Charles DELIERRE — Expert en Ingénierie Pédagogique & Pédagogie Universitaire</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #1e3a8a;
             --primary-light: #3b82f6;
-            --primary-dark: #0f172a;
-            --accent: #0d9488;
-            --accent-light: #ccfbf1;
-            --bg-light: #f8fafc;
-            --card-bg: #ffffff;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
             --text-main: #1e293b;
             --text-muted: #64748b;
-            --border-color: #e2e8f0;
+            --border: #e2e8f0;
             --radius: 12px;
-            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
         }
 
         * {
@@ -33,18 +30,18 @@
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-light);
+            background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.6;
             padding-bottom: 60px;
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
             padding: 60px 20px;
             text-align: center;
-            position: relative;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
         .header-content {
@@ -52,195 +49,115 @@
             margin: 0 auto;
         }
 
-        header h1 {
+        h1 {
+            font-family: 'Merriweather', serif;
             font-size: 2.5rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             letter-spacing: -0.5px;
         }
 
-        header .subtitle {
+        .subtitle {
             font-size: 1.2rem;
-            font-weight: 300;
             color: #93c5fd;
-            margin-bottom: 25px;
+            font-weight: 400;
+            margin-bottom: 24px;
         }
 
-        header .bio-statement {
-            background: rgba(255, 255, 255, 0.08);
-            border-left: 4px solid var(--accent);
-            padding: 20px;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            text-align: left;
-            margin-bottom: 25px;
-            backdrop-filter: blur(5px);
+        .tagline {
+            font-size: 1rem;
+            color: #e2e8f0;
+            max-width: 750px;
+            margin: 0 auto 24px auto;
+            line-height: 1.7;
         }
 
-        .contact-bar {
+        .contact-pills {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 12px;
             flex-wrap: wrap;
-            font-size: 0.95rem;
+            margin-top: 20px;
         }
 
-        .contact-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 16px;
-            border-radius: 20px;
+        .pill {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
             color: white;
-            text-decoration: none;
-            transition: all 0.2s ease;
         }
 
-        .contact-item:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
-
-        nav {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
+        .container {
             max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 12px 20px;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding: 8px 16px;
-            border-radius: 6px;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary);
-            background: #eff6ff;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 40px auto;
+            margin: 40px auto 0 auto;
             padding: 0 20px;
         }
 
         section {
-            background: var(--card-bg);
+            background: var(--bg-card);
             border-radius: var(--radius);
-            padding: 35px;
-            margin-bottom: 40px;
+            padding: 36px;
+            margin-bottom: 36px;
+            border: 1px solid var(--border);
             box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
         }
 
-        section h2 {
+        .section-title {
+            font-family: 'Merriweather', serif;
             font-size: 1.6rem;
             color: var(--primary);
-            margin-bottom: 25px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eff6ff;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 2px solid #f1f5f9;
-            padding-bottom: 12px;
         }
 
-        /* Grid Expertise */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+        /* Posture Section */
+        .posture-box {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary-light);
+            padding: 20px 24px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 1.05rem;
+            color: #1e3a8a;
+            line-height: 1.7;
         }
 
-        .expertise-card {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            border-radius: 8px;
-            transition: transform 0.2s;
-        }
-
-        .expertise-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary-light);
-        }
-
-        .expertise-card h3 {
-            font-size: 1.15rem;
-            color: var(--primary-dark);
-            margin-bottom: 10px;
-        }
-
-        .expertise-card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .expertise-card li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
-
-        .expertise-card li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        /* Focus Expérience Tabs */
+        /* Focus Tabs */
         .tabs-nav {
             display: flex;
             gap: 10px;
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 5px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
             overflow-x: auto;
         }
 
         .tab-btn {
-            background: none;
-            border: none;
             padding: 12px 20px;
+            border: none;
+            background: none;
+            font-family: inherit;
             font-size: 1rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
-            border-radius: 8px 8px 0 0;
+            border-bottom: 3px solid transparent;
             transition: all 0.2s ease;
             white-space: nowrap;
         }
 
         .tab-btn:hover {
             color: var(--primary);
-            background: #f1f5f9;
         }
 
         .tab-btn.active {
             color: var(--primary);
-            border-bottom: 3px solid var(--primary);
-            background: #eff6ff;
+            border-bottom-color: var(--primary);
         }
 
         .tab-content {
@@ -253,139 +170,101 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .case-card {
+        .exp-card {
             background: #fafafa;
-            border-left: 4px solid var(--primary);
-            padding: 25px;
-            border-radius: 6px;
-            margin-top: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
         }
 
-        .case-header {
-            margin-bottom: 15px;
+        .exp-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
         }
 
-        .case-header h3 {
-            color: var(--primary-dark);
-            font-size: 1.3rem;
-            margin-bottom: 5px;
+        .exp-meta {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
         }
 
-        .tag-list {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-        }
-
-        .tag {
-            background: #e0f2fe;
-            color: #0369a1;
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 12px;
-        }
-
-        /* Table Comparison for Grilles */
+        /* Table Comparison */
         .comparison-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
+            margin-top: 16px;
             font-size: 0.95rem;
         }
 
         .comparison-table th, .comparison-table td {
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
             padding: 12px 16px;
             text-align: left;
         }
 
         .comparison-table th {
             background-color: #f1f5f9;
-            color: var(--primary-dark);
+            color: var(--primary);
             font-weight: 600;
         }
 
-        .comparison-table tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-
-        /* Simulator Styles */
+        /* Simulator Section */
         .simulator-box {
-            background: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
-            border: 1px solid #bae6fd;
-            border-radius: 12px;
-            padding: 30px;
+            background: #fdf4ff;
+            border: 1px solid #f0abfc;
+            border-radius: var(--radius);
+            padding: 28px;
         }
 
-        .question-title {
-            font-size: 1.2rem;
+        .sim-question {
             font-weight: 600;
-            color: #0369a1;
-            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #701a75;
+            margin-bottom: 18px;
         }
 
-        .options-list {
+        .sim-options {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            margin-bottom: 25px;
         }
 
-        .option-btn {
+        .sim-opt-btn {
             background: white;
-            border: 2px solid #93c5fd;
+            border: 1.5px solid #e879f9;
             border-radius: 8px;
-            padding: 16px;
-            text-align: left;
+            padding: 14px 20px;
+            font-family: inherit;
             font-size: 0.98rem;
+            text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
-            color: var(--text-main);
+            color: #4c1d95;
+            font-weight: 500;
         }
 
-        .option-btn:hover {
-            border-color: var(--primary);
-            background: #f0f7ff;
-            transform: translateX(4px);
+        .sim-opt-btn:hover {
+            background: #fae8ff;
+            border-color: #d946ef;
         }
 
-        .option-btn.selected {
-            border-color: var(--primary);
-            background: #dbeafe;
-            font-weight: 600;
-        }
-
-        .feedback-panel {
-            display: none;
+        .sim-feedback {
+            margin-top: 20px;
+            padding: 18px;
             background: white;
             border-radius: 8px;
-            padding: 25px;
-            border-left: 5px solid var(--accent);
-            box-shadow: var(--shadow);
-            margin-top: 20px;
-        }
-
-        .feedback-panel h4 {
-            color: var(--accent);
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .feedback-panel.warning {
-            border-left-color: #eab308;
-        }
-
-        .feedback-panel.warning h4 {
-            color: #ca8a04;
+            border-left: 4px solid #c084fc;
+            display: none;
+            font-size: 0.98rem;
+            color: #3b0764;
+            line-height: 1.6;
         }
 
         footer {
@@ -394,19 +273,6 @@
             font-size: 0.9rem;
             margin-top: 40px;
         }
-
-        /* Print styles */
-        @media print {
-            body { background: white; color: black; }
-            header { background: none; color: black; padding: 20px 0; }
-            header .subtitle { color: #333; }
-            header .bio-statement { background: #f5f5f5; border-left-color: #333; color: black; }
-            nav, .contact-bar { display: none; }
-            section { box-shadow: none; border: none; padding: 10px 0; margin-bottom: 30px; page-break-inside: avoid; }
-            .tab-content { display: block !important; margin-bottom: 30px; }
-            .tabs-nav { display: none; }
-            .option-btn { border: 1px solid #ccc; }
-        }
     </style>
 </head>
 <body>
@@ -414,176 +280,87 @@
     <header>
         <div class="header-content">
             <h1>Charles DELIERRE</h1>
-            <div class="subtitle">Specialiste en Pédagogie Universitaire & Ingénierie de Formation</div>
-            <div class="bio-statement">
-                J'interviens auprès des équipes pédagogiques et des collègues ingénieur·es pédagogiques sur les enjeux de construction d'identité professionnelle, de formation à la pédagogie universitaire ou d'ingénierie de formation.
-            </div>
-            <div class="contact-bar">
-                <span class="contact-item">✉️ Contact Professionnel</span>
-                <span class="contact-item">🎓 Master IPEF-ENS (Univ. Poitiers)</span>
-                <span class="contact-item">🏛️ Univ. Toulouse Jean Jaurès</span>
+            <div class="subtitle">Expert en Ingénierie Pédagogique & Pédagogie Universitaire</div>
+            <p class="tagline">
+                Accompagnement à la transformation pédagogique dans l'enseignement supérieur, conception de dispositifs de formation innovants, évaluation des compétences et ingénierie de projets internationaux.
+            </p>
+            <div class="contact-pills">
+                <span class="pill">📍 Université Toulouse Jean-Jaurès / INSPÉ</span>
+                <span class="pill">🎓 Master IPEF-ENS (2026)</span>
+                <span class="pill">💼 Expert VAE & Pédagogie Universitaire</span>
             </div>
         </div>
     </header>
 
-    <nav>
-        <div class="nav-container">
-            <a href="#posture" class="nav-link">Mon Parcours & Posture</a>
-            <a href="#expertise" class="nav-link">Domaines d'Expertise</a>
-            <a href="#focus" class="nav-link">Focus Expérience</a>
-            <a href="#simulateur" class="nav-link">Atelier & Dilemme</a>
-        </div>
-    </nav>
+    <div class="container">
 
-    <main>
-        <!-- Section 1 : Parcours & Posture -->
-        <section id="posture">
-            <h2>👤 Mon Parcours & Posture Professionnelle</h2>
-            <p>
-                Riche d'un parcours diversifié combinant enseignement du Français Langue Étrangère (FLE), conseil pédagogique et ingénierie de formation dans le supérieur, je développe une approche centrée sur l'accompagnement humain et la structuration des compétences.
-            </p>
-            <br>
-            <p>
-                Titulaire du <strong>Master IPEF-ENS (Ingénierie Pédagogique pour l'Éducation, la Formation et l'Enseignement Supérieur)</strong> délivré par l'Université de Poitiers, ma démarche s'appuie sur une pratique réflexive constante. Mon objectif est d'aider les enseignants-chercheurs et les équipes de formation à concevoir des parcours d'apprentissage motivants, scientifiquement fondés et alignés sur les réalités institutionnelles de l'ESR.
-            </p>
-        </section>
-
-        <!-- Section 2 : Domaines d'Expertise -->
-        <section id="expertise">
-            <h2>💡 Domaines d'Expertise</h2>
-            <div class="grid-2">
-                <div class="expertise-card">
-                    <h3>Ingénierie de Formation & APC</h3>
-                    <ul>
-                        <li>Déploiement de l'Approche Par Compétences (APC)</li>
-                        <li>Coopération internationale et mobilités (Programme Lund)</li>
-                        <li>Hybridation des cours et scénarisation technopédagogique</li>
-                        <li>Conception de maquettes diplômantes</li>
-                    </ul>
-                </div>
-                <div class="expertise-card">
-                    <h3>Accompagnement & Posture ESR</h3>
-                    <ul>
-                        <li>Formation des nouveaux enseignants-chercheurs (MCF)</li>
-                        <li>Co-construction d'identité professionnelle entre pairs</li>
-                        <li>Conseil technopédagogique individualisé et collectif</li>
-                        <li>Animation d'ateliers réflexifs de terrain</li>
-                    </ul>
-                </div>
-                <div class="expertise-card">
-                    <h3>Docimologie & Intégrité Académique</h3>
-                    <ul>
-                        <li>Conception de grilles d'évaluation critériées</li>
-                        <li>Alignement pédagogique (Objectifs / Activités / Évaluation)</li>
-                        <li>Sensibilisation aux enjeux de l'IA générative dans l'évaluation</li>
-                        <li>Évaluation diagnostique, formative et sommative</li>
-                    </ul>
-                </div>
-                <div class="expertise-card">
-                    <h3>Technologie & Innovation</h3>
-                    <ul>
-                        <li>Intégration d'outils interactifs (Moodle, H5P)</li>
-                        <li>Exploration des Serious Games en contexte académique</li>
-                        <li>Usage éthique et pédagogique des outils IA</li>
-                        <li>Évaluation de la qualité des dispositifs numériques</li>
-                    </ul>
-                </div>
+        <!-- Section Posture -->
+        <section>
+            <h2 class="section-title">💡 Ma Posture Professionnelle</h2>
+            <div class="posture-box">
+                « J'envisage l'ingénierie pédagogique non comme une simple production de supports, mais comme un accompagnement réflexif et stratégique au service des enseignants-chercheurs et de la qualité des formations. Mon travail s'articule autour de trois piliers fondamentaux : l'approche par compétences (APC), l'intégrité académique et l'hybridation raisonnée des enseignements. »
             </div>
         </section>
 
-        <!-- Section 3 : Focus Expérience (3 Onglets) -->
-        <section id="focus">
-            <h2>📌 Focus Expérience</h2>
-            <p style="margin-bottom: 20px; color: var(--text-muted);">Explorez mes trois retours d'expérience clés en ingénierie et pédagogie universitaire :</p>
+        <!-- Section Focus Expériences -->
+        <section>
+            <h2 class="section-title">🎯 Focus Expériences</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">Explorez mes trois domaines majeurs d'intervention à travers les onglets ci-dessous :</p>
             
             <div class="tabs-nav">
-                <button class="tab-btn active" onclick="switchTab('focus1', this)">Focus 01 · Formation Internationale</button>
-                <button class="tab-btn" onclick="switchTab('focus2', this)">Focus 02 · Accompagnement MCF</button>
-                <button class="tab-btn" onclick="switchTab('focus3', this)">Focus 03 · Docimologie & Grilles</button>
+                <button class="tab-btn active" onclick="switchTab('tab1', this)">01. Programme Lund (Coopération Intl.)</button>
+                <button class="tab-btn" onclick="switchTab('tab2', this)">02. Posture MCF (Nouveaux Enseignants)</button>
+                <button class="tab-btn" onclick="switchTab('tab3', this)">03. Docimologie & Grilles Critériées</button>
             </div>
 
             <!-- Tab 1 -->
-            <div id="focus1" class="tab-content active">
-                <div class="case-card">
-                    <div class="case-header">
-                        <h3>Ingénierie de Formation Internationale · Programme Lund</h3>
-                        <div class="tag-list">
-                            <span class="tag">Coopération Internationale</span>
-                            <span class="tag">Ingénierie de formation</span>
-                            <span class="tag">Interculturalité</span>
-                        </div>
-                    </div>
-                    <p>
-                        Conception et pilotage d'un dispositif d'ingénierie de formation à dimension internationale dans le cadre du partenariat avec l'Université de Lund. Ce projet a mobilisé l'articulation entre exigences académiques locales, mobilités et interculturalité pour créer un parcours hybride fluide.
-                    </p>
-                    <br>
-                    <ul style="padding-left: 20px;">
-                        <li><strong>Action :</strong> Structuration des jalons de formation et alignement des compétences transfrontalières.</li>
-                        <li><strong>Impact :</strong> Renforcement de la coopération inter-universitaire et sécurisation des parcours étudiants.</li>
-                    </ul>
+            <div id="tab1" class="tab-content active">
+                <div class="exp-card">
+                    <div class="exp-title">Ingénierie de Formation Internationale — Université de Lund (Suède)</div>
+                    <div class="exp-meta">Conception & Alignement Pédagogique | Coopération Européenne</div>
+                    <p>Dans le cadre du partenariat avec l'Université de Lund, j'ai piloté la conception de modules d'enseignement combinant enseignement synchrone à distance, ateliers réflexifs en présentiel et évaluation critériée des productions d'étudiants internationaux.</p>
                 </div>
             </div>
 
             <!-- Tab 2 -->
-            <div id="focus2" class="tab-content">
-                <div class="case-card">
-                    <div class="case-header">
-                        <h3>Accompagnement des Enseignants-Chercheurs · Posture & MCF</h3>
-                        <div class="tag-list">
-                            <span class="tag">Pédagogie Universitaire</span>
-                            <span class="tag">Nouveaux MCF</span>
-                            <span class="tag">Identité Professionnelle</span>
-                        </div>
-                    </div>
-                    <p>
-                        Mise en place d'un cycle d'accompagnement réflexif dédié aux maîtres de conférences nouvellement recrutés. L'enjeu prioritaire a été de favoriser la transition entre la posture de chercheur et celle d'enseignant-concepteur.
-                    </p>
-                    <br>
-                    <ul style="padding-left: 20px;">
-                        <li><strong>Dispositif :</strong> Ateliers d'analyse de pratiques, co-observation et développement du sentiment de compétence pédagogique.</li>
-                        <li><strong>Résultat :</strong> Émergence d'une communauté de pratique engagée au sein de l'établissement.</li>
-                    </ul>
+            <div id="tab2" class="tab-content">
+                <div class="exp-card">
+                    <div class="exp-title">Accompagnement des Nouveaux Maîtres de Conférences (MCF)</div>
+                    <div class="exp-meta">Développement Professionnel Enseignant | INSPÉ & UT2J</div>
+                    <p>Mise en place de dispositifs d'accompagnement à la pédagogie universitaire pour les nouveaux enseignants-chercheurs : ateliers sur le sentiment d'efficacité personnelle (SEP), l'analyse des pratiques d'enseignement et l'alignement pédagogique de Biggs.</p>
                 </div>
             </div>
 
             <!-- Tab 3 -->
-            <div id="focus3" class="tab-content">
-                <div class="case-card">
-                    <div class="case-header">
-                        <h3>Docimologie, Certifications & Intégrité Académique · Grilles Critériées</h3>
-                        <div class="tag-list">
-                            <span class="tag">Docimologie</span>
-                            <span class="tag">Grilles Critériées</span>
-                            <span class="tag">Évolution 2014-2023</span>
-                        </div>
-                    </div>
-                    <p>
-                        Conception et modernisation des outils d'évaluation critériée pour garantir la transparence des attentes et l'intégrité académique. Voici la synthèse de l'évolution des grilles d'évaluation entre 2014 et 2023 :
-                    </p>
+            <div id="tab3" class="tab-content">
+                <div class="exp-card">
+                    <div class="exp-title">Évolution des Grilles Critériées (2014 vs 2023)</div>
+                    <div class="exp-meta">Docimologie & Intégrité Académique</div>
+                    <p>Analyse comparative et refonte des dispositifs d'évaluation des compétences pour répondre aux nouveaux enjeux docimologiques et à l'émergence des outils d'IA générative.</p>
                     
                     <table class="comparison-table">
                         <thead>
                             <tr>
-                                <th>Dimension</th>
-                                <th>Grille d'Évaluation 2014</th>
-                                <th>Grille Critériée Modernisée 2023</th>
+                                <th>Critères</th>
+                                <th>Grille 2014 (Traditionnelle)</th>
+                                <th>Grille 2023 (Refondue APC & IA)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <strong>Structure des critères</strong>
-                                <td>Critères globaux et synthétiques (notation principalement sommative).</td>
-                                <td>Descripteurs explicites par niveaux de maîtrise (APC et évaluation formative).</td>
+                                <th>Objet d'évaluation</th>
+                                <td>Restitution de connaissances & conformité formelle.</td>
+                                <td>Démarche réflexive, analyse critique et métacognition.</td>
                             </tr>
                             <tr>
-                                <strong>Intégrité & Travail personnel</strong>
-                                <td>Contrôle traditionnel sur épreuve ponctuelle.</td>
-                                <td>Intégration du cheminement réflexif et transparence des compétences visées.</td>
+                                <th>Intégrité & Outils</th>
+                                <td>Focalisation sur le contrôle du plagiat textuel.</td>
+                                <td>Intégration transparente des IA et explicitation du process.</td>
                             </tr>
                             <tr>
-                                <strong>Guidage de l'étudiant</strong>
-                                <td>Barème chiffré sans rétroaction détaillée.</td>
-                                <td>Feed-back qualitatif ciblé facilitant l'auto-évaluation de l'apprenant.</td>
+                                <th>Format des feedbacks</th>
+                                <td>Note globale et commentaires marginaux postérieurs.</td>
+                                <td>Évaluation formative continue & auto-évaluation critériée.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -591,77 +368,51 @@
             </div>
         </section>
 
-        <!-- Section 4 : Atelier & Dilemme de Terrain (Simulateur Réflexif) -->
-        <section id="simulateur">
-            <h2>🧩 Atelier Concepts Universitaires · Dilemme de Terrain</h2>
-            <p style="margin-bottom: 20px; color: var(--text-muted);">
-                Testez une situation réelle de conseil pédagogique et découvrez le cheminement réflexif associé :
-            </p>
-
+        <!-- Section Simulateur d'Atelier -->
+        <section>
+            <h2 class="section-title">🧪 Atelier Concepts Universitaires — Dilemme réflexif</h2>
             <div class="simulator-box">
-                <div class="question-title">
-                    <strong>Situation :</strong> Un collègue enseignant-chercheur souhaite introduire l'IA générative dans son évaluation, mais craint la fraude et manque d'outils de mesure. Que lui préconisez-vous en priorité ?
+                <div class="sim-question">
+                    <strong>Mise en situation :</strong> Un groupe d'enseignants-chercheurs souhaite transformer son cours magistral traditionnel de 1ère année en un dispositif hybride orienté compétences. Quelle démarche d'accompagnement privilégiez-vous en priorité ?
                 </div>
-
-                <div class="options-list">
-                    <button class="option-btn" onclick="selectOption(1, this)">
-                        <strong>Option A :</strong> Structurer une évaluation continue réflexive basée sur une grille critériée explicite, où l'étudiant explicite sa démarche d'usage critique de l'IA.
+                <div class="sim-options">
+                    <button class="sim-opt-btn" onclick="showFeedback(1)">
+                        A. Proposer immédiatement une prise en main des outils numériques (Moodle, H5P, Quiz).
                     </button>
-                    <button class="option-btn" onclick="selectOption(2, this)">
-                        <strong>Option B :</strong> Interdire strictement l'utilisation de l'IA et imposer un examen terminal individuel écrit sur table sans aucun outil numérique.
+                    <button class="sim-opt-btn" onclick="showFeedback(2)">
+                        B. Organiser un atelier d'alignement pédagogique (Définition des acquis d'apprentissage visés & situations d'évaluation).
                     </button>
-                    <button class="option-btn" onclick="selectOption(3, this)">
-                        <strong>Option C :</strong> Laisser l'étudiant utiliser l'IA librement sans consigne particulière et évaluer uniquement le rendu final comme d'habitude.
+                    <button class="sim-opt-btn" onclick="showFeedback(3)">
+                        C. Rédiger à leur place la nouvelle maquette de cours et la leur soumettre pour validation.
                     </button>
                 </div>
-
-                <!-- Feedbacks -->
-                <div id="fb-1" class="feedback-panel">
-                    <h4>✅ Option A · Cheminement Réflexif Pertinent !</h4>
-                    <p>
-                        <strong>Analyse de la posture :</strong> Vous privilégiez l'alignement pédagogique et le développement de la métacognition. En demandant à l'étudiant de documenter ses requêtes et d'analyser les limites des réponses générées par l'IA, vous transformez l'épreuve en un réel apprentissage critique tout en sécurisant l'intégrité académique via la transparence du processus.
-                    </p>
-                </div>
-
-                <div id="fb-2" class="feedback-panel warning">
-                    <h4>⚠️ Option B · Posture Défensive / Contournement</h4>
-                    <p>
-                        <strong>Analyse de la posture :</strong> Bien que cette option protège à court terme contre le risque immédiat de fraude, elle contourne le problème de l'intégration des compétences numériques de demain. L'accompagnement pédagogique gagne à développer l'esprit critique de l'étudiant plutôt qu'à s'en tenir à une posture d'interdiction rigide.
-                    </p>
-                </div>
-
-                <div id="fb-3" class="feedback-panel warning">
-                    <h4>⚠️ Option C · Risque Docimologique Majeur</h4>
-                    <p>
-                        <strong>Analyse de la posture :</strong> Sans consigne explicite ni critère de transparence, l'évaluation perd sa validité docimologique. L'enseignant ne sait plus s'il évalue le travail réflexif de l'étudiant ou la production brute d'un algorithme. Une régulation critériée est indispensable.
-                    </p>
-                </div>
+                <div id="simFeedback" class="sim-feedback"></div>
             </div>
         </section>
-    </main>
 
-    <footer>
-        <p>© 2026 Charles DELIERRE — Expert en Ingénierie Pédagogique & Pédagogie Universitaire</p>
-    </footer>
+        <footer>
+            <p>© 2026 Charles DELIERRE — Portfolio d'Expertise en Pédagogie Universitaire | Propulsé par GitHub Pages</p>
+        </footer>
+
+    </div>
 
     <script>
-        function switchTab(tabId, btnElement) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
-            btnElement.classList.add('active');
+            btn.classList.add('active');
         }
 
-        function selectOption(optionNum, btnElement) {
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
-            document.querySelectorAll('.feedback-panel').forEach(fb => fb.style.display = 'none');
-
-            btnElement.classList.add('selected');
-            const fb = document.getElementById('fb-' + optionNum);
-            if (fb) {
-                fb.style.display = 'block';
-                fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        function showFeedback(option) {
+            const fb = document.getElementById('simFeedback');
+            fb.style.display = 'block';
+            if(option === 1) {
+                fb.innerHTML = "<strong>Analyse réflexive (Option A) :</strong> L'entrée par l'outil technique sans réflexion préalable sur les objectifs d'apprentissage risque de créer de la technophilie éphémère sans réelle transformation pédagogique. L'ingénierie précède la technique.";
+            } else if(option === 2) {
+                fb.innerHTML = "<strong>Analyse réflexive (Option B — Choix recommandé) :</strong> C'est le cœur de l'ingénierie pédagogique (alignement pédagogique de Biggs). Clarifier d'abord les acquis d'apprentissage (AAV) et les modalités d'évaluation garantit la pertinence du dispositif d'hybridation ultérieur.";
+            } else if(option === 3) {
+                fb.innerHTML = "<strong>Analyse réflexive (Option C) :</strong> Faire 'à la place de' nuit à l'appropriation et au sentiment d'efficacité personnelle (SEP) des enseignants-chercheurs. La posture d'accompagnateur privilégie la co-construction et le développement professionnel.";
             }
         }
     </script>
