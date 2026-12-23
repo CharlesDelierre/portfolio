@@ -1,420 +1,1976 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charles DELIERRE — Expert en Ingénierie Pédagogique & Pédagogie Universitaire</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --primary-light: #3b82f6;
-            --secondary: #0f766e;
-            --accent: #f59e0b;
-            --bg-main: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --radius: 12px;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio d'ingénierie pédagogique – Charles Delierre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0B1A3A;--n2:#16294F;--g:#C9A227;--gh:#D9B54A;--gt:#8A6D12;--w:#FFFFFF;--grey:#3A4660;--mute:#C9D2E6;--light:#F2F4F8;--gold-light:#F7EFD6;--line:#D5DBE8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--n);overflow:hidden}
+body{font-family:"Open Sans",system-ui,sans-serif;color:var(--n)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--w);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.slide.active{opacity:1;visibility:visible}
+.slide.dark{background:var(--n)}
+.panel{position:absolute;left:0;top:0;width:640px;height:1080px;background:var(--n)}
+.kicker{position:absolute;font-family:"League Spartan",Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.title{position:absolute;font-family:"League Spartan",Arial,sans-serif;font-weight:700;color:var(--w);line-height:1.05}
+.lead{position:absolute;font-size:28px;line-height:1.45;color:var(--mute)}
+.card{position:absolute;left:740px;width:1060px;background:var(--light);color:var(--n);font-size:26px;line-height:1.35;padding:0 36px;display:flex;align-items:center;border:0;text-align:left;font-family:inherit;cursor:pointer;transition:background .2s;box-shadow:0 2px 0 rgba(11,26,58,.08);border-radius:12px}
+.card:hover{background:#E4E9F2;border-left:6px solid var(--g)}
+.dark .card{background:var(--n2);color:var(--w)}
+.dark .card:hover{background:#1E3766;border-left:6px solid var(--g)}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;width:320px;height:60px;border-radius:30px;background:var(--g);color:var(--n);font-weight:700;font-size:24px;border:0;cursor:pointer;font-family:inherit;text-align:center;line-height:1.2;padding:0 24px;transition:background .2s,transform .1s}
+.pill:hover{background:var(--gh);transform:translateY(-2px)}
+.pill.back{left:110px;top:920px}
+.pill.next{left:460px;top:920px}
+.node{position:absolute;width:480px;height:150px;background:var(--n2);color:var(--w);font-size:26px;font-weight:700;line-height:1.3;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;border:2px solid rgba(201,162,39,.3);cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.node:hover{background:#1E3766;border-color:var(--g);transform:scale(1.02)}
+.interest{position:absolute;left:1100px;width:720px;height:150px;background:var(--light);color:var(--n);font-size:26px;font-weight:700;line-height:1.3;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;border:2px solid var(--line);cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.interest:hover{background:var(--gold-light);border-color:var(--g);transform:scale(1.02)}
+.ext{position:absolute;left:100px;top:960px;font-size:26px;color:var(--n);font-weight:600;text-decoration:underline;text-decoration-color:var(--g);text-decoration-thickness:3px;text-underline-offset:6px}
+.ext:hover{color:var(--gt)}
+.mini .pill.back{left:110px;top:40px;width:380px;height:54px;font-size:22px}
+.mini .kicker{top:120px}
+.mini .title{color:var(--n)}
+.mini .count{color:var(--gt);font-weight:700}
+.col{position:absolute;width:820px;height:650px;background:var(--light);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;padding:36px;color:var(--n);font-size:22px;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.04);overflow-y:auto}
+.col h3{font-family:"League Spartan",sans-serif;color:var(--n2);font-size:24px;margin-bottom:16px;border-bottom:2px solid var(--g);padding-bottom:6px;width:100%}
+.col ul{list-style-type:none;padding:0;margin:0}
+.col li{margin-bottom:14px;position:relative;padding-left:24px}
+.col li::before{content:"•";color:var(--g);font-weight:bold;font-size:28px;position:absolute;left:0;top:-4px}
+.col strong{color:var(--n);font-weight:700}
+.col .concept-tag{display:inline-block;background:var(--gold-light);color:var(--gt);font-size:18px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:8px;border:1px solid var(--g)}
+.footbar{position:absolute;left:110px;top:960px;width:1700px;display:flex;justify-content:space-between;align-items:center}
+.footbar .pill{position:static;width:240px;height:54px;font-size:22px}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+#search-modal{position:fixed;inset:0;background:rgba(11,26,58,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999}
+#search-modal[hidden]{display:none}
+.search-box{background:var(--w);width:800px;max-height:80vh;border-radius:20px;padding:36px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.search-box h2{font-family:"League Spartan",sans-serif;color:var(--n);margin-bottom:20px;font-size:32px}
+.search-box input{width:100%;padding:16px 20px;font-size:22px;border:2px solid var(--line);border-radius:12px;outline:none;margin-bottom:20px}
+.search-box input:focus{border-color:var(--g)}
+.search-results{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.search-item{padding:16px;background:var(--light);border-radius:10px;cursor:pointer;transition:background .2s}
+.search-item:hover{background:var(--gold-light)}
+.search-item h4{color:var(--n2);font-size:20px;margin-bottom:4px}
+.search-item p{color:var(--grey);font-size:16px}
 
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 60px;
-        }
-
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            font-family: 'Merriweather', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: #93c5fd;
-            font-weight: 400;
-            margin-bottom: 24px;
-        }
-
-        .tagline {
-            font-size: 1rem;
-            color: #e2e8f0;
-            max-width: 750px;
-            margin: 0 auto 24px auto;
-            line-height: 1.7;
-        }
-
-        .contact-pills {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .pill {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 8px 18px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            color: white;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 40px auto 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 36px;
-            margin-bottom: 36px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-
-        .section-title {
-            font-family: 'Merriweather', serif;
-            font-size: 1.6rem;
-            color: var(--primary);
-            margin-bottom: 24px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #eff6ff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Posture Section */
-        .posture-box {
-            background: #f0f9ff;
-            border-left: 4px solid var(--primary-light);
-            padding: 20px 24px;
-            border-radius: 0 var(--radius) var(--radius) 0;
-            font-size: 1.05rem;
-            color: #1e3a8a;
-            line-height: 1.7;
-        }
-
-        /* Focus Tabs */
-        .tabs-nav {
-            display: flex;
-            gap: 10px;
-            border-bottom: 2px solid var(--border);
-            margin-bottom: 24px;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            padding: 12px 20px;
-            border: none;
-            background: none;
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-            color: var(--primary);
-        }
-
-        .tab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .exp-card {
-            background: #fafafa;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 20px;
-        }
-
-        .exp-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .exp-meta {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-        }
-
-        /* Table Comparison */
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-            font-size: 0.95rem;
-        }
-
-        .comparison-table th, .comparison-table td {
-            border: 1px solid var(--border);
-            padding: 12px 16px;
-            text-align: left;
-        }
-
-        .comparison-table th {
-            background-color: #f1f5f9;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* Simulator Section */
-        .simulator-box {
-            background: #fdf4ff;
-            border: 1px solid #f0abfc;
-            border-radius: var(--radius);
-            padding: 28px;
-        }
-
-        .sim-question {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #701a75;
-            margin-bottom: 18px;
-        }
-
-        .sim-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .sim-opt-btn {
-            background: white;
-            border: 1.5px solid #e879f9;
-            border-radius: 8px;
-            padding: 14px 20px;
-            font-family: inherit;
-            font-size: 0.98rem;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: #4c1d95;
-            font-weight: 500;
-        }
-
-        .sim-opt-btn:hover {
-            background: #fae8ff;
-            border-color: #d946ef;
-        }
-
-        .sim-feedback {
-            margin-top: 20px;
-            padding: 18px;
-            background: white;
-            border-radius: 8px;
-            border-left: 4px solid #c084fc;
-            display: none;
-            font-size: 0.98rem;
-            color: #3b0764;
-            line-height: 1.6;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 40px;
-        }
-    </style>
+.brows{position:absolute;left:100px;top:260px;width:1720px;display:flex;gap:30px}
+.brow{flex:1;background:var(--light);padding:30px;border-radius:16px;border:1px solid var(--line)}
+.brow h3{font-family:"League Spartan",sans-serif;font-size:28px;color:var(--n2);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--w);border:1px solid var(--g);color:var(--gt);font-weight:700;padding:8px 16px;border-radius:20px;font-size:20px}
+</style>
 </head>
 <body>
+<div id="viewport">
+<div id="deck">
 
-    <header>
-        <div class="header-content">
-            <h1>Charles DELIERRE</h1>
-            <div class="subtitle">Expert en Ingénierie Pédagogique & Pédagogie Universitaire</div>
-            <p class="tagline">
-                Accompagnement à la transformation pédagogique dans l'enseignement supérieur, conception de dispositifs de formation innovants, évaluation des compétences et ingénierie de projets internationaux.
-            </p>
-            <div class="contact-pills">
-                <span class="pill">📍 Université Toulouse Jean-Jaurès / INSPÉ</span>
-                <span class="pill">🎓 Master IPEF-ENS (2026)</span>
-                <span class="pill">💼 Expert VAE & Pédagogie Universitaire</span>
-            </div>
+<!-- Diapo 0 : Couverture -->
+<section class="slide dark active" data-index="0" aria-label="Couverture">
+<div class="panel" style="width:880px"></div>
+<div class="kicker" style="left:120px;top:190px">Portfolio d'ingénierie pédagogique</div>
+<h1 class="title" style="left:120px;top:250px;width:740px;font-size:96px">Charles<br>DELIERRE</h1>
+<p class="lead" style="left:120px;top:520px;width:720px;font-size:38px;color:var(--w);line-height:1.3">Ingénierie pédagogique dans l'enseignement supérieur</p>
+<p class="lead" style="left:120px;top:680px;width:720px;font-size:26px;line-height:1.5">Conseiller pédagogique, Université Toulouse – Jean Jaurès<br>Master IPEF ENS, Université de Poitiers (VAE, 2026)</p>
+<button class="pill" style="width:520px;height:84px;left:120px;top:840px;font-size:28px" data-go="1">Accéder au panorama</button>
+</section>
+
+<!-- Diapo 1 : Panorama -->
+<section class="slide" data-index="1" aria-label="Panorama">
+<h1 class="title" style="left:100px;top:70px;font-size:60px;color:var(--n)">Panorama du Portfolio</h1>
+<p class="lead" style="left:100px;top:150px;color:var(--grey)">Six domaines d'intervention / trois centres d'intérêt</p>
+
+<div class="kicker" style="left:100px;top:230px;color:var(--gt);font-size:22px">Domaines d'intervention</div>
+<div class="kicker" style="left:1100px;top:230px;color:var(--gt);font-size:22px">Centres d'intérêt</div>
+
+<button class="node" style="left:100px;top:280px" data-go="2">Enseignement</button>
+<button class="node" style="left:610px;top:280px" data-go="3">Formation de formateurs</button>
+<button class="node" style="left:100px;top:460px" data-go="4">Évaluation</button>
+<button class="node" style="left:610px;top:460px" data-go="5">Tutorat méthodologique</button>
+<button class="node" style="left:100px;top:640px" data-go="6">Ingénierie de formation</button>
+<button class="node" style="left:610px;top:640px" data-go="7">Conseil pédagogique</button>
+
+<button class="interest" style="top:280px" data-go="8">L’analyse de pratiques</button>
+<button class="interest" style="top:460px" data-go="9">Les solutions EdTech</button>
+<button class="interest" style="top:640px" data-go="10">Les concepts de la pédagogie de l'enseignement supérieur</button>
+
+<button class="pill" style="left:100px;top:880px;width:760px;height:80px;font-size:26px" data-go="11">Gros plan : correspondances Basque (2017)</button>
+<button class="pill ghost" id="sopen" style="left:1100px;top:880px;width:480px;height:80px;font-size:24px;background:var(--n2);color:var(--w)">🔍 Recherche par mots clés</button>
+<button class="pill home" style="left:1620px;top:880px;width:200px;height:80px;font-size:22px;background:var(--line);color:var(--n)" data-go="0">← Accueil</button>
+</section>
+
+<!-- Diapo 2 : Domaine 1 - Enseignement -->
+<section class="slide" data-index="2" aria-label="Enseignement">
+<div class="panel"></div>
+<div class="kicker" style="left:110px;top:150px">DOMAINE D'INTERVENTION</div>
+<h2 class="title" style="left:110px;top:210px;width:470px;font-size:56px">Enseignement</h2>
+<p class="lead" style="left:110px;top:540px;width:460px">Concevoir, animer et évaluer des enseignements de français langue étrangère à l'UT2J (depuis 2001) et à l'ISAE (depuis 2009).</p>
+<button class="card" style="top:250px;height:170px" data-mini="0">Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme)</button>
+<button class="card" style="top:450px;height:170px" data-mini="1">Scénarisation des séances et des séquences : trame méthodique repère</button>
+<button class="card" style="top:650px;height:170px" data-mini="2">Concertation avec les équipes pour faire évoluer les dossiers de cours</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="3">Suivant →</button>
+</section>
+
+<!-- Diapo 3 : Domaine 2 - Formation de formateurs -->
+<section class="slide" data-index="3" aria-label="Formation de formateurs">
+<div class="panel"></div>
+<div class="kicker" style="left:110px;top:150px">DOMAINE D'INTERVENTION</div>
+<h2 class="title" style="left:110px;top:210px;width:470px;font-size:56px">Formation de formateurs</h2>
+<p class="lead" style="left:110px;top:540px;width:460px">Former de futurs enseignants et formateurs à l'INSPÉ (depuis 2017) et au CNED (tutorat à distance et formation de tuteurs).</p>
+<button class="card" style="top:250px;height:170px" data-mini="3">Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP)</button>
+<button class="card" style="top:450px;height:170px" data-mini="4">Harmonisation des pratiques entre UE et développement de la réflexivité</button>
+<button class="card" style="top:650px;height:170px" data-mini="5">Habilitations FEI (DELF-DALF) et tutorat PROFLE CNED</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="4">Suivant →</button>
+</section>
+
+<!-- Diapo 4 : Domaine 3 - Évaluation -->
+<section class="slide" data-index="4" aria-label="Évaluation">
+<div class="panel"></div>
+<div class="kicker" style="left:110px;top:150px">DOMAINE D'INTERVENTION</div>
+<h2 class="title" style="left:110px;top:210px;width:470px;font-size:56px">Évaluation</h2>
+<p class="lead" style="left:110px;top:540px;width:460px">Évaluer les acquis d'apprentissage en veillant à l'alignement pédagogique et à l'équité docimologique.</p>
+<button class="card" style="top:250px;height:170px" data-mini="6">Alignement pédagogique (Biggs) et Taxonomie de Bloom</button>
+<button class="card" style="top:450px;height:170px" data-mini="7">Évolution des grilles d'évaluation de l'oral du DUEF A2 (2014 vs 2023)</button>
+<button class="card" style="top:650px;height:170px" data-mini="8">Expertise FEI : TCF, DELF-DALF et ingénierie de test</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="5">Suivant →</button>
+</section>
+
+<!-- Diapo 5 : Domaine 4 - Tutorat méthodologique -->
+<section class="slide" data-index="5" aria-label="Tutorat méthodologique">
+<div class="panel"></div>
+<div class="kicker" style="left:110px;top:150px">DOMAINE D'INTERVENTION</div>
+<h2 class="title" style="left:110px;top:210px;width:470px;font-size:52px">Tutorat méthodologique</h2>
+<p class="lead" style="left:110px;top:540px;width:460px">Accompagner les étudiants à distance et les collègues dans la prise en main du numérique et de la scénarisation.</p>
+<button class="card" style="top:250px;height:170px" data-mini="9">Relais MIN / Moodle (Iris) et autonomisation des collègues</button>
+<button class="card" style="top:450px;height:170px" data-mini="10">Tutorat méthodologique à distance (CNED / Univ. Grenoble Alpes)</button>
+<button class="card" style="top:650px;height:170px" data-mini="11">Hybridation, H5P et usages critiques de l'IA générative</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="6">Suivant →</button>
+</section>
+
+<!-- Diapo 6 : Domaine 5 - Ingénierie de formation -->
+<section class="slide" data-index="6" aria-label="Ingénierie de formation">
+<div class="panel"></div>
+<div class="kicker" style="left:110px;top:150px">DOMAINE D'INTERVENTION</div>
+<h2 class="title" style="left:110px;top:210px;width:470px;font-size:52px">Ingénierie de formation</h2>
+<p class="lead" style="left:110px;top:540px;width:460px">Concevoir et piloter des programmes de formation complexes avec des partenaires universitaires internationaux.</p>
+<button class="card" style="top:250px;height:170px" data-mini="12">Projet Al-Quds Open (Palestine) — Mineure FLE hybride</button>
+<button class="card" style="top:450px;height:170px" data-mini="13">Programme Coopération Université de Lund (Suède)</button>
+<button class="card" style="top:650px;height:170px" data-mini="14">Programme « Classe Internationale SHS » et mobilités</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="7">Suivant →</button>
+</section>
+
+<!-- Diapo 7 : Domaine 6 - Conseil pédagogique -->
+<section class="slide" data-index="7" aria-label="Conseil pédagogique">
+<div class="panel"></div>
+<div class="kicker" style="left:110px;top:150px">DOMAINE D'INTERVENTION</div>
+<h2 class="title" style="left:110px;top:210px;width:470px;font-size:56px">Conseil pédagogique</h2>
+<p class="lead" style="left:110px;top:540px;width:460px">Accompagner les enseignants-chercheurs dans leur développement professionnel et la transformation de leurs pratiques.</p>
+<button class="card" style="top:250px;height:170px" data-mini="15">Accompagnement des MCF néo-entrants / stagiaires</button>
+<button class="card" style="top:450px;height:170px" data-mini="16">Veille sur l'Approche Par Compétences (APC) et Réseau RAP</button>
+<button class="card" style="top:650px;height:170px" data-mini="17">Analyse de pratiques et concepts universitaires</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="8">Suivant →</button>
+</section>
+
+<!-- Diapos 8, 9, 10 : Centres d'intérêt -->
+<section class="slide dark" data-index="8" aria-label="Analyse de pratiques">
+<div class="kicker" style="left:110px;top:150px">CENTRE D'INTÉRÊT</div>
+<h2 class="title" style="left:110px;top:210px;width:540px;font-size:60px">Analyse de pratiques</h2>
+<p class="lead" style="left:110px;top:540px;width:520px">Favoriser la réflexivité et l'analyse collective des gestes professionnels.</p>
+<button class="card" style="top:250px;height:170px" data-mini="18">Grilles critériées et alignement pédagogique</button>
+<button class="card" style="top:450px;height:170px" data-mini="18">Formation « Évaluer à l'ère de l'IA » (SiUP, 2026)</button>
+<button class="card" style="top:650px;height:170px" data-mini="18">Perspectives d'accompagnement réflexif des enseignants</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="9">Suivant →</button>
+</section>
+
+<section class="slide dark" data-index="9" aria-label="Les solutions EdTech">
+<div class="kicker" style="left:110px;top:150px">CENTRE D'INTÉRÊT</div>
+<h2 class="title" style="left:110px;top:210px;width:540px;font-size:60px">Les solutions EdTech</h2>
+<p class="lead" style="left:110px;top:540px;width:520px">Intégrer le numérique lorsqu'il apporte une valeur pédagogique ajoutée réelle.</p>
+<button class="card" style="top:250px;height:170px" data-mini="19">Référent usages numériques : Moodle, H5P</button>
+<button class="card" style="top:450px;height:170px" data-mini="19">Scénariser avec l'IA : questions et posture (INSPÉ)</button>
+<button class="card" style="top:650px;height:170px" data-mini="19">Veille technologique et éthique sur l'IA générative</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="10">Suivant →</button>
+</section>
+
+<section class="slide dark" data-index="10" aria-label="Les concepts de la pédagogie">
+<div class="kicker" style="left:110px;top:150px">CENTRE D'INTÉRÊT</div>
+<h2 class="title" style="left:110px;top:210px;width:540px;font-size:52px">Concepts de la Pédagogie Universitaire</h2>
+<p class="lead" style="left:110px;top:540px;width:520px">Mobiliser et transmettre les théories et modèles de l'enseignement supérieur.</p>
+<button class="card" style="top:250px;height:170px" data-mini="20">Serious game « University of Utopia » (SiUP)</button>
+<button class="card" style="top:450px;height:170px" data-mini="20">Référentiel des 10 compétences de l'EC (UCLouvain)</button>
+<button class="card" style="top:650px;height:170px" data-mini="20">Motivation, charge cognitive & innovation (Tricot)</button>
+<button class="pill back" data-go="1">← Panorama</button>
+<button class="pill next" data-go="8">Suivant →</button>
+</section>
+
+<!-- Diapo 11 : Gros plan Basque -->
+<section class="slide" data-index="11" aria-label="Correspondances Basque">
+<h1 class="title" style="left:100px;top:80px;font-size:56px;color:var(--n)">Correspondances avec la terminologie de Basque (2017)</h1>
+<p class="lead" style="left:100px;top:170px;color:var(--grey)">Rôles de l'ingénierie pédagogique selon les fonctions exercées.</p>
+<div class="brows">
+<div class="brow">
+<h3>Enseignant</h3>
+<div class="chips">
+<span class="chip">Concepteur</span><span class="chip">Médiatiseur</span><span class="chip">Facilitateur</span><span class="chip">Expert</span>
+</div>
+</div>
+<div class="brow">
+<h3>Ingénieur de formation</h3>
+<div class="chips">
+<span class="chip">Concepteur</span><span class="chip">Expert</span><span class="chip">Gestionnaire</span><span class="chip">Évaluateur de systèmes</span>
+</div>
+</div>
+<div class="brow">
+<h3>Conseiller pédagogique</h3>
+<div class="chips">
+<span class="chip">Concepteur</span><span class="chip">Expert</span><span class="chip">Évaluateur de systèmes</span><span class="chip">Accompagnateur</span>
+</div>
+</div>
+</div>
+<button class="pill" style="left:1260px;top:920px;width:560px" data-go="1">← Retour au panorama</button>
+<a class="ext" href="https://ted6313v2.teluq.ca/teluqDownload.php?file=2014/04/19_TED6313_Texte_Intro_IP.pdf" target="_blank" rel="noopener">Référence Basque (2017)</a>
+</section>
+
+<section class="slide mini" data-index="12" aria-label="Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) 1/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Contexte, Constat & Rupture Ingénierique</h3>
+<ul>
+<li><strong>Dispositif DUEF A2 au DEFLE (UT2J) :</strong> Structuré initialement en 5 UE compartimentées (EO, EE, CO, CE, Vie quotidienne).</li><li><strong>Constat de l'« Approche-cours » (Prégent et al., 2009) :</strong> Risque d'isolement pédagogique où chaque intervenant enseigne séparément.</li><li><strong>Rupture Ingénierique :</strong> Transition d'un enseignement individualisé vers un <strong>projet de formation collégial et transversal</strong>.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Approche programme (Prégent 2009)</span> <span class="concept-tag">CECRL (2001)</span> <span class="concept-tag">Alignement pédagogique (Biggs 1996)</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Orientations Didactiques & Concepts Clés</h3>
+<ul>
+<li><strong>Entrée par les Compétences (CECRL, 2001) :</strong> Viser l'acquisition transversale de compétences communicatives et linguistiques.</li><li><strong>Collégialité Pédagogique :</strong> Animation de réunions de concertation et bilans à chaud réguliers entre titulaires et vacataires.</li><li><strong>Médiatisation & Alignement (Biggs, 1996) :</strong> Harmonisation des ressources Moodle et des Modalités de Contrôle des Connaissances (MCC).</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="13" aria-label="Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) 2/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Reconfiguration des Contenus & Transversalité</h3>
+<ul>
+<li><strong>Décloisonnement des 5 UE :</strong> Intégration transversale des ressources linguistiques (grammaire, lexique, phonétique).</li><li><strong>Grammaire en Contexte :</strong> Traitée comme outil linguistique mobilisé en situation d'action communicative.</li><li><strong>L'Apprenant Acteur Social :</strong> Ancrage des tâches dans les besoins réels de la vie universitaire et quotidienne.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Transversalité</span> <span class="concept-tag">Grammaire en contexte</span> <span class="concept-tag">Mutualisation Moodle</span> <span class="concept-tag">Autonomie</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Scénarisation, Mutualisation & Espaces Moodle</h3>
+<ul>
+<li><strong>Continuum Didactique :</strong> Progression partagée et graduée sur le semestre pour toute l'équipe.</li><li><strong>Espaces Moodle Partagés :</strong> Centralisation et mutualisation des supports pour réduire la charge de travail.</li><li><strong>Autonomie de l'Apprenant :</strong> Parcours d'auto-apprentissage enrichis (exercices autocorrectifs, audio/vidéo).</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="14" aria-label="Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) 3/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Évaluation, Alignement & Équité (MCC)</h3>
+<ul>
+<li><strong>Évaluation Formative & Alignée (Biggs) :</strong> Épreuves communicatives intégrées mesurant exactement les compétences visées.</li><li><strong>Grilles Critériées Partagées :</strong> Rubriques analytiques claires garantissant l'équité de notation inter-groupes.</li><li><strong>Feedback Régulateur :</strong> Retours d'évaluation favorisant la métacognition de l'étudiant allophone.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Évaluation critériée</span> <span class="concept-tag">Docimologie</span> <span class="concept-tag">Régulation collégiale</span> <span class="concept-tag">Coordination</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Régulation, Bilan & Posture de Coordination</h3>
+<ul>
+<li><strong>Bilans Collégiaux « à chaud » :</strong> Analyse systématique post-session des résultats et du vécu des enseignants.</li><li><strong>Amélioration Continue :</strong> Réajustement dynamique des maquettes et des séquences d'un semestre à l'autre.</li><li><strong>Posture de Coordination :</strong> Animation d'équipe instaurant une culture de coopération durable au DEFLE.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="15" aria-label="Scénarisation des séances et des séquences : trame méthodique repère 1/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Scénarisation des séances et des séquences : trame méthodique repère <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ancrage Théorique & Principes Didactiques</h3>
+<ul>
+<li><strong>Trame Méthodique Repère (Laurens, 2010) :</strong> Guidage didactique fondé sur le concept d'unité didactique (Courtillon, 1995).</li><li><strong>Situations Authentiques :</strong> Ancrage des séquences dans des contextes de communication réels ou plausibles.</li><li><strong>Démarche Inductive :</strong> Découverte guidée des règles à partir de documents déclencheurs.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Trame Méthodique Repère (Laurens 2010)</span> <span class="concept-tag">Unité didactique</span> <span class="concept-tag">Démarche inductive</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Les 3 Phasages Didactiques de la TMR</h3>
+<ul>
+<li><strong>1. Réception :</strong> Anticipation, compréhension globale et détaillée de documents authentiques.</li><li><strong>2. Conceptualisation :</strong> Repérage et co-construction réfléchie des règles linguistiques.</li><li><strong>3. Production :</strong> Systématisation guidée puis réalisation d'une tâche communicative complexe.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="16" aria-label="Scénarisation des séances et des séquences : trame méthodique repère 2/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Scénarisation des séances et des séquences : trame méthodique repère <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ingénierie des Consignes & Guidage</h3>
+<ul>
+<li><strong>Explicitation des Instructions :</strong> Tâche, support, modalités de travail et critères de réussite explicites.</li><li><strong>Gestion de la Charge Cognitive (Tricot, 2017) :</strong> Séquençage rigoureux pour éviter la surcharge attentionnelle.</li><li><strong>Étayage Didactique Gradué :</strong> Outils d'aide (boîtes à outils, trames) retirés au fil de l'autonomisation.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Charge cognitive (Tricot 2017)</span> <span class="concept-tag">Étayage</span> <span class="concept-tag">Médiatisation Moodle</span> <span class="concept-tag">Hybridation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Transposition Numérique & Scénarisation Moodle</h3>
+<ul>
+<li><strong>Architecture Moodle Miroir :</strong> Transposition de l'unité didactique en sections claires sur Moodle.</li><li><strong>Hybridation Présentiel/Distanciel :</strong> Auto-entraînement sur Moodle (H5P) pour libérer du temps d'interaction en classe.</li><li><strong>Modularité & Recommandations :</strong> Trames réutilisables et adaptables par l'ensemble des collègues.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="17" aria-label="Scénarisation des séances et des séquences : trame méthodique repère 3/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Scénarisation des séances et des séquences : trame méthodique repère <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Régulation en Classe & Pratique Réflexive</h3>
+<ul>
+<li><strong>Réflexivité dans l'Action (Schön, 1983) :</strong> Observation en direct et réadaptation fluide du rythme de séance.</li><li><strong>Gestion de l'Hétérogénéité :</strong> Différenciation pédagogique adaptée aux rythmes des étudiants allophones.</li><li><strong>Feedback Immédiat :</strong> Ajustement continu pour soutenir l'engagement et corriger les erreurs représentatives.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Praticien réflexif (Schön 1983)</span> <span class="concept-tag">Métacognition</span> <span class="concept-tag">Agentivité</span> <span class="concept-tag">Capitalisation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Autonomisation, Agentivité & Capitalisation</h3>
+<ul>
+<li><strong>Transfert d'Apprentissage :</strong> Passage de la tâche guidée en classe à la réalisation autonome de projets.</li><li><strong>Développement Métacognitif :</strong> Incitation des apprenants à expliciter leurs stratégies d'apprentissage.</li><li><strong>Capitalisation Pédagogique :</strong> Bilan post-séquence pour enrichir la banque de cours partagée.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="18" aria-label="Concertation avec les équipes pour faire évoluer les dossiers de cours 1/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Concertation avec les équipes pour faire évoluer les dossiers de cours <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Cadre organisationnel, équipe composite & planification</h3>
+<ul>
+<li><strong>Équipe Composite :</strong> Animation d'une équipe associant enseignants titulaires (PRAG/PRCE) et intervenants vacataires.</li><li><strong>Dépassement de l'Approche-Cours (Prégent) :</strong> Lutte contre l'isolement en instaurant des temps de travail collectif.</li><li><strong>Impulsion Collégiale :</strong> Organisation de temps formels de concertation en amont de chaque semestre.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Équipe pluri-statutaire</span> <span class="concept-tag">Approche programme</span> <span class="concept-tag">Rétroplanning concerté</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Ingénierie du Travail Concerté & Calendrier</h3>
+<ul>
+<li><strong>Rétroplanning D'Équipe :</strong> Fixation des jalons de conception, révision et diffusion des dossiers de cours.</li><li><strong>Principe de Rafraîchissement :</strong> Réutilisation de l'ossature validée combinée au renouvellement des supports.</li><li><strong>Appropriation Collective :</strong> Implication directe des enseignants dans le choix des thématiques.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="19" aria-label="Concertation avec les équipes pour faire évoluer les dossiers de cours 2/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Concertation avec les équipes pour faire évoluer les dossiers de cours <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Actualisation des Contenus & Choix Didactiques</h3>
+<ul>
+<li><strong>Documents Authentiques Récents :</strong> Sélection de supports contemporains ancrés dans la réalité socioculturelle.</li><li><strong>Équilibre Stabilité/Innovation :</strong> Maintien de la rigeur didactique tout en modernisant les contextes.</li><li><strong>Co-validation Pédagogique :</strong> Vérification de la cohérence entre supports et objectifs d'apprentissage.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Documents authentiques</span> <span class="concept-tag">Alignement didactique</span> <span class="concept-tag">Mutualisation Moodle</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Médiatisation & Espaces Collaboratifs Moodle</h3>
+<ul>
+<li><strong>Mutualisation Numérique :</strong> Centralisation des dossiers et corrigés types sur un espace Moodle dédié.</li><li><strong>Harmonisation des Pratiques :</strong> Diffusion de grilles et repères communs pour l'ensemble des intervenants.</li><li><strong>Flexibilité Pédagogique :</strong> Marge de liberté laissée aux enseignants dans le cadre d'une trame partagée.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="20" aria-label="Concertation avec les équipes pour faire évoluer les dossiers de cours 3/3">
+<button class="pill back" data-go="2">← Retour à Enseignement</button>
+<div class="kicker" style="left:110px;top:120px">Enseignement</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Concertation avec les équipes pour faire évoluer les dossiers de cours <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Réunions de Bilan « à Chaud » & Analyse d'Impact</h3>
+<ul>
+<li><strong>Bilans Systématiques de Fin de Session :</strong> Recueil des retours du terrain post-semestre avec les vacataires.</li><li><strong>Analyse Réflexive des Dispositifs :</strong> Évaluation de l'efficacité des séquences et des réactions des étudiants.</li><li><strong>Régulation des Épreuves (MCC) :</strong> Ajustement des critères d'évaluation d'après le vécu des examens.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Bilans à chaud</span> <span class="concept-tag">Pratique réflexive (Schön)</span> <span class="concept-tag">Amélioration continue</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Capitalisation, Pérennisation & Posture d'Ingénieur</h3>
+<ul>
+<li><strong>Amélioration Continue :</strong> Réinjection des conclusions du bilan dans la préparation du semestre suivant.</li><li><strong>Posture d'Animateur d'Équipe :</strong> Mobilisation de l'intelligence collective pour faire évoluer le diplôme.</li><li><strong>Pérennité de la Qualité :</strong> Consolidation de la réputation et de la cohérence pédagogique du DEFLE.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="21" aria-label="Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) 1/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ingénierie de formation INSPÉ & Mention PIF</h3>
+<ul>
+<li><strong>Formateur en Master MEEF (INSPÉ Toulouse) :</strong> Interventions depuis 2017 au sein de la mention PIF.</li><li><strong>Didactique du FLE & Ingénierie :</strong> Articulation des apports théoricopratiques pour de futurs ingénieurs de formation.</li><li><strong>Postures Professionnelles :</strong> Découverte des enjeux d'enseignement en contexte plurilingue et multiculturel.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Master MEEF / PIF</span> <span class="concept-tag">Didactique du FLE/FOS</span> <span class="concept-tag">Professionnalisation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Parcours Enseigner à l'étranger & DIDALAP</h3>
+<ul>
+<li><strong>Master 2 Enseigner à l'Étranger :</strong> Formation aux spécificités des réseaux éducatifs français hors de France.</li><li><strong>Master DIDALAP (FOS / Langues du Travail) :</strong> Didactique du Français sur Objectifs Spécifiques et universitaires.</li><li><strong>Analyse des Contextes :</strong> Conception de formations adaptées aux besoins professionnels locaux.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="22" aria-label="Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) 2/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Direction & Encadrement de Mémoires</h3>
+<ul>
+<li><strong>Encadrement Scientifique :</strong> Direction de mémoires de recherche en didactique des langues et ingénierie.</li><li><strong>Méthodologie de la Recherche :</strong> Construction de problématiques, cadrage théorique et analyse d'impact.</li><li><strong>Constitution de Corpus :</strong> Élaboration de protocoles de recueil de données sur le terrain.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Encadrement recherche</span> <span class="concept-tag">Méthodologie mémoire</span> <span class="concept-tag">Praticien-chercheur</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Jurys de Soutenance & Posture de Chercheur</h3>
+<ul>
+<li><strong>Présidence et Évaluation de Jurys :</strong> Évaluation rigoureuse des travaux de fin d'études Master.</li><li><strong>Posture Praticien-Chercheur :</strong> Accompagnement de la transition vers une démarche de chercheur réflexif.</li><li><strong>Valorisation des Travaux :</strong> Incitation à la diffusion et à la réinjection des recherches dans le terrain.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="23" aria-label="Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) 3/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Suivi des Stages de Terrain & Immersion</h3>
+<ul>
+<li><strong>Accompagnement des Stagiaires :</strong> Suivi des immersions professionnelles en France et dans les réseaux internationaux.</li><li><strong>Écriture Réflexive :</strong> Guidage dans la rédaction du rapport de stage et du portefeuille de compétences.</li><li><strong>Résolution de Problèmes :</strong> Appui conseil face aux difficultés de gestion de classe ou d'ingénierie.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Alternance intégrative</span> <span class="concept-tag">Évaluation des stages</span> <span class="concept-tag">Transfert de compétences</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Évaluation des Compétences & Transfert</h3>
+<ul>
+<li><strong>Alternance Integrative :</strong> Articulation fluide entre apports universitaires et réalité du terrain.</li><li><strong>Évaluation des Geste Professionnels :</strong> Grilles de compétences adossées aux référentiels métiers.</li><li><strong>Insertion Professionnelle :</strong> Préparation à l'entrée dans le métier d'enseignant ou de responsable pédagogique.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="24" aria-label="Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité 1/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Posture d'Animation & Espace Tiers</h3>
+<ul>
+<li><strong>Animation d'Ateliers Réflexifs :</strong> Création d'un espace de parole sécurisé pour les formateurs et vacataires.</li><li><strong>Échange Entre Pairs :</strong> Mutualisation des analyses de pratiques d'enseignement et de gestion de groupe.</li><li><strong>Analyse du Travail Réel :</strong> Dépasser le prescrit pour comprendre les arbitrages pédagogiques en classe.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Praticien réflexif (Schön 1983)</span> <span class="concept-tag">Analyse de pratiques</span> <span class="concept-tag">Travail réel</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Cadre Théorique du Praticien Réflexif (Schön)</h3>
+<ul>
+<li><strong>Réflexion Sur l'Action (Schön, 1983) :</strong> Prise de recul a posteriori pour théoriser sa pratique.</li><li><strong>Explicitation des Savoirs d'Action :</strong> Transformer l'expérience vécue en compétences transmissibles.</li><li><strong>Culture d'Amélioration :</strong> Inscription des équipes dans un processus permanent d'apprentissage professionnel.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="25" aria-label="Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité 2/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Outillage Didactique & Co-construction</h3>
+<ul>
+<li><strong>Supports de Formation Partagés :</strong> Co-conception de guides pédagogiques et de fiches repères inter-UE.</li><li><strong>Harmonisation Pédagogique :</strong> Réduction des disparités d'enseignement entre les différents groupes.</li><li><strong>Standardisation Bienveillante :</strong> Cadre commun respectant la singularité pédagogique de chaque formateur.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Harmonisation</span> <span class="concept-tag">Co-construction</span> <span class="concept-tag">Équité d'évaluation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Réduction des Écarts & Équité d'Évaluation</h3>
+<ul>
+<li><strong>Modération Inter-Correcteurs :</strong> Ateliers de cadrage pour aligner la sévérité et les critères de notation.</li><li><strong>Clarification des Descripteurs :</strong> Appropriation commune des seuils de réussite du diplôme.</li><li><strong>Garantie Institutionnelle :</strong> Garantie de l'équité de traitement pour l'ensemble des apprenants.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="26" aria-label="Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité 3/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Développement de la Métacognition</h3>
+<ul>
+<li><strong>Prise de Recul sur les Gestes :</strong> Incitation des formateurs à questionner leurs automatismes d'animation.</li><li><strong>Auto-Évaluation de la Formation :</strong> Dispositifs de recueil du sentiment de compétence des enseignants.</li><li><strong>Accompagnement de l'Innovation :</strong> Encouragement à la prise de risque didactique contrôlée.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Métacognition</span> <span class="concept-tag">Gestes professionnels</span> <span class="concept-tag">Évaluation d'impact</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Évaluation d'Impact sur les Pratiques</h3>
+<ul>
+<li><strong>Mesure des Effets de Formation :</strong> Observation des transferts de compétences dans les cours au quotidien.</li><li><strong>Pérennisation des Acquis :</strong> Consolidation des bonnes pratiques identifiées lors des formations.</li><li><strong>Dynamique Collectivisée :</strong> Renforcement de la cohésion et de la fierté d'appartenance à l'équipe.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="27" aria-label="Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE 1/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Formateur Habilité FEI (DELF-DALF)</h3>
+<ul>
+<li><strong>Habilitation France Éducation International :</strong> Formateur d'examinateurs-correcteurs DELF-DALF (A1 à C2).</li><li><strong>Animation de Stages d'Habilitation :</strong> Formation initiale et renouvellement des jurys d'examen.</li><li><strong>Cadre National & International :</strong> Diffusion des standards d'évaluation du ministère français.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Habilitation FEI</span> <span class="concept-tag">Docimologie</span> <span class="concept-tag">CECRL (2020)</span> <span class="concept-tag">Standardisation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Standardisation, Docimologie & CECRL</h3>
+<ul>
+<li><strong>Rigueur Docimologique :</strong> Entraînement à la notation impartiale et à la correction de biais d'évaluation.</li><li><strong>Application du CECRL :</strong> Maîtrise des descripteurs du Cadre Européen et du Volume Complémentaire (2020).</li><li><strong>Calibration des Performances :</strong> Utilisation d'échantillons de prestations orales et écrites étalonnées.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="28" aria-label="Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE 2/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Formation de Tuteurs à Distance (PROFLE)</h3>
+<ul>
+<li><strong>Expertise Internationale CNED :</strong> Formation de tuteurs en ligne pour le programme PROFLE.</li><li><strong>Missions à l'Étranger :</strong> Interventions au Costa Rica, Mexique, Cap-Vert, Burundi et en Asie.</li><li><strong>Ingénierie du Tutorat en Ligne :</strong> Modélisation des interventions d'aide à distance pour formateurs.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Dispositif PROFLE</span> <span class="concept-tag">CNED</span> <span class="concept-tag">Tutorat international</span> <span class="concept-tag">Ingénierie FOAD</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Dispositifs Internationaux (CNED)</h3>
+<ul>
+<li><strong>Outils de Formation à Distance :</strong> Prise en main des plateformes et du suivi asynchrone des apprenants.</li><li><strong>Accompagnement Stratégique :</strong> Renforcement des compétences des ministères et réseaux éducatifs locaux.</li><li><strong>Autonomisation des Réseaux :</strong> Transmission de l'ingénierie de tutorat aux responsables nationaux.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="29" aria-label="Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE 3/3">
+<button class="pill back" data-go="3">← Retour à Formation de formateurs</button>
+<div class="kicker" style="left:110px;top:120px">Formation de formateurs</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Assurance Qualité & Pérennité du Vivier</h3>
+<ul>
+<li><strong>Gestion des Viviers d'Examinateurs :</strong> Suivi de la validité des habilitations au DEFLE et dans la région.</li><li><strong>Contrôle Qualité des Examens :</strong> Audit interne des prestations de correction lors des sessions officielles.</li><li><strong>Fidélité des Évaluations :</strong> Garantie du strict respect des consignes nationales de qualification.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Assurance qualité</span> <span class="concept-tag">Expertise certificative</span> <span class="concept-tag">Pérennisation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Expertise Certificative Internationale</h3>
+<ul>
+<li><strong>Rayonnement Institutionnel :</strong> Inscription de l'UT2J comme centre d'expertise certifiée reconnue.</li><li><strong>Conseil Docimologique :</strong> Appui auprès des établissements partenaires pour la création d'épreuves.</li><li><strong>Capitalisation de l'Expertise :</strong> Intégration des acquis de la certification dans les diplômes locaux.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="30" aria-label="Alignement pédagogique (Biggs) et Taxonomie de Bloom 1/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Alignement pédagogique (Biggs) et Taxonomie de Bloom <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Modèle de l'Alignement Pédagogique (Biggs)</h3>
+<ul>
+<li><strong>Triangulation Didactique (Biggs, 1996) :</strong> Cohérence stricte entre Acquis d'Apprentissage (AAV), activités et évaluation.</li><li><strong>Rupture avec l'Évaluation Déconnectée :</strong> Refus des épreuves mesurant des savoirs non travaillés en cours.</li><li><strong>Transparence des Exigences :</strong> Définition claire des critères de réussite dès le début du cours.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Alignement pédagogique (Biggs 1996)</span> <span class="concept-tag">AAV</span> <span class="concept-tag">Évaluation authentique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Rupture avec l'Évaluation Piège & AAV</h3>
+<ul>
+<li><strong>Cible d'Apprentissage Claire :</strong> Rédaction des Acquis d'Apprentissage Visés en termes de compétences mobilisables.</li><li><strong>Évaluation Authentique :</strong> Tâches d'évaluation représentant des situations réelles d'usage de la langue.</li><li><strong>Engagement de l'Apprenant :</strong> Augmentation de la confiance et de la motivation face aux contrôles.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="31" aria-label="Alignement pédagogique (Biggs) et Taxonomie de Bloom 2/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Alignement pédagogique (Biggs) et Taxonomie de Bloom <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Opérationnalisation par la Taxonomie de Bloom</h3>
+<ul>
+<li><strong>Verbes d'Action Cognitifs :</strong> Graduation des consignes (Connaître, Comprendre, Appliquer, Analyser, Évaluer, Créer).</li><li><strong>Diversification des Épreuves :</strong> Éviter de limiter l'évaluation au seul niveau de la restitution mémorielle.</li><li><strong>Complexité Progressions :</strong> Adaptation de l'effort cognitif demandé au niveau du diplôme.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Taxonomie de Bloom</span> <span class="concept-tag">Niveaux cognitifs</span> <span class="concept-tag">Calibrage CECRL</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Calibrage Cognitivement Gradué (CECRL)</h3>
+<ul>
+<li><strong>Articulation Bloom / CECRL :</strong> Alignement des verbes de Bloom sur les niveaux A1 à C2 du Cadre Européen.</li><li><strong>Complexité des Tâches :</strong> De la tâche guidée (A2) à la résolution de problème complexe (C1/C2).</li><li><strong>Équilibre des Épreuves :</strong> Dosage harmonieux entre questions fermées, semi-guidées et productions libres.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="32" aria-label="Alignement pédagogique (Biggs) et Taxonomie de Bloom 3/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Alignement pédagogique (Biggs) et Taxonomie de Bloom <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Continuum Évaluatif (Formatif vs Sommatif)</h3>
+<ul>
+<li><strong>Évaluation Formative Continue :</strong> Intégration de micro-points de contrôle tout au long du semestre.</li><li><strong>Diagnostic Précoce :</strong> Identification des lacunes avant les échéances sommatives certificatives.</li><li><strong>Valorisation du Progrès :</strong> Prise en compte de la trajectoire d'apprentissage dans la régulation.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Évaluation formative</span> <span class="concept-tag">Feedback régulateur</span> <span class="concept-tag">Continuum évaluatif</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Feedback Régulateur & Réduction de l'Anxiété</h3>
+<ul>
+<li><strong>Feedback Constructif :</strong> Retours d'évaluation orientés vers l'action et l'amélioration stratégique.</li><li><strong>Réduction du Stress d’Examen :</strong> Dé-dramatisation du contrôle par des auto-évaluations régulières.</li><li><strong>Métacognition Guidée :</strong> Incitation de l’étudiant à réguler lui-même ses démarches d’étude.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="33" aria-label="Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 1/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Passage de l'Évaluation Globale aux Grilles Critériées</h3>
+<ul>
+<li><strong>Historique des Pratiques (2014) :</strong> Notation autrefois basée sur des impressions globales ou des critères vagues.</li><li><strong>Rénovation Analytique (2023) :</strong> Structuration de la grille de l'oral A2 autour de descripteurs explicites.</li><li><strong>Objectivation des Notes :</strong> Réduction de la part d'interprétation personnelle du correcteur.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Grilles critériées</span> <span class="concept-tag">CECRL 2020</span> <span class="concept-tag">Médiation & Interaction</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Intégration du CECRL 2020 (Médiation & Interaction)</h3>
+<ul>
+<li><strong>Volume Complémentaire (2020) :</strong> Prise en compte des descripteurs de médiation et d'interaction orale.</li><li><strong>Ajustement au Niveau A2 :</strong> Focalisation sur la capacité à échanger des informations simples et directes.</li><li><strong>Composantes Linguistiques et Pragmatiques :</strong> Séparation claire de l'aisance, la correction et la tâche.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="34" aria-label="Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 2/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Explicitation des Critères & Docimologie</h3>
+<ul>
+<li><strong>Guide du Correcteur :</strong> Élaboration d'un document explicatif accompagnant la grille pour l'équipe.</li><li><strong>Réduction des Biais Docimologiques :</strong> Lutte contre les effets de halo, de sévérité ou d'indulgence centrale.</li><li><strong>Appropriation Réfléchie :</strong> Organisation de sessions d'étalonnage préalable à la session d'examen.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Docimologie</span> <span class="concept-tag">Biais d'évaluation</span> <span class="concept-tag">Transparence & Équité</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Transparence & Équité envers les Apprenants</h3>
+<ul>
+<li><strong>Communication Préalable :</strong> Diffusion des grilles aux étudiants dès le début de la formation.</li><li><strong>Grille comme Outil d'Apprentissage :</strong> Utilisation des rubriques pour des exercices d’auto-évaluation entre pairs.</li><li><strong>Justice Évaluative :</strong> Équité absolue des conditions de notation entre tous les groupes du diplôme.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="35" aria-label="Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 3/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Sessions de Double Correction & Harmonisation</h3>
+<ul>
+<li><strong>Dispositif de Double Correction :</strong> Expérimentation de binômes d'évaluateurs sur les épreuves orales.</li><li><strong>Analyse des Écarts de Notes :</strong> Discussion immédiate sur les divergences pour aligner le curseur.</li><li><strong>Consensus Évaluatif :</strong> Co-construction d'une culture commune de l'exigence au niveau A2.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Double correction</span> <span class="concept-tag">Harmonisation</span> <span class="concept-tag">Amélioration continue</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Ajustement Continu & Bilans de Session</h3>
+<ul>
+<li><strong>Revue Post-Session :</strong> Analyse statistique de la distribution des notes après chaque examen.</li><li><strong>Révision Périodique des Rubriques :</strong> Retouche des descripteurs ambigus constatés en situation réelle.</li><li><strong>Pérennité du Modèle :</strong> Transfert de la méthodologie de rénovation des grilles aux autres niveaux (B1-C1).</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="36" aria-label="Expertise FEI : TCF, DELF-DALF et ingénierie de test 1/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Expertise FEI : TCF, DELF-DALF et ingénierie de test <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Conception d'Items pour le TCF (FEI)</h3>
+<ul>
+<li><strong>Rédacteur National TCF (2009-2017) :</strong> Conception de sujets d'épreuves pour France Éducation international.</li><li><strong>Ingénierie de Test Certificatif :</strong> Rédaction de questions à choix multiples (QCM) calibrées pour la CO/CE.</li><li><strong>Respect des Normes ISO/FEI :</strong> Alignement strict des items sur les grilles de spécifications officielles.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Conception d'items</span> <span class="concept-tag">TCF / FEI</span> <span class="concept-tag">Psychométrie</span> <span class="concept-tag">Étalonnage CECRL</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Cahiers des Charges Psychométriques & Étalonnage</h3>
+<ul>
+<li><strong>Psychométrie & Statistique :</strong> Analyse des indices de difficulté et de discrimination des items pré-testés.</li><li><strong>Étalonnage des Niveaux CECRL :</strong> Positionnement précis des items du niveau A1 au niveau C2.</li><li><strong>Neutre Culturel :</strong> Élimination de tout biais culturel ou stéréotype dans les textes déclencheurs.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="37" aria-label="Expertise FEI : TCF, DELF-DALF et ingénierie de test 2/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Expertise FEI : TCF, DELF-DALF et ingénierie de test <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Chef d'Équipe de Rédacteurs FEI</h3>
+<ul>
+<li><strong>Pilotage d'Équipe de Redaction (2014-2016) :</strong> Encadrement et révision du travail de concepteurs d'items.</li><li><strong>Expertise Docimologique :</strong> Expertise critique et validation technique des propositions de sujets.</li><li><strong>Animation d'Ateliers de Validation :</strong> Direction des réunions de relecture et de finalisation à FEI (Sèvres).</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Chef d'équipe FEI</span> <span class="concept-tag">Validité & Fidélité</span> <span class="concept-tag">Assurance qualité</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Assurance Qualité, Validité & Fidélité</h3>
+<ul>
+<li><strong>Validité de Contenu :</strong> Garantie que le test mesure exactement le constructeur langagier visé.</li><li><strong>Fidélité de Mesure :</strong> Constance des résultats quelle que soit la session d'examen.</li><li><strong>Protection de la Confidentialité :</strong> Gestion sécurisée des banques de sujets d'examens d'État.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="38" aria-label="Expertise FEI : TCF, DELF-DALF et ingénierie de test 3/3">
+<button class="pill back" data-go="4">← Retour à Évaluation</button>
+<div class="kicker" style="left:110px;top:120px">Évaluation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Expertise FEI : TCF, DELF-DALF et ingénierie de test <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Responsabilité du Centre d'Examen UT2J</h3>
+<ul>
+<li><strong>Responsable des Certifications (jusqu'en 2025) :</strong> Direction opérationnelle du centre DELF-DALF / TCF du DEFLE.</li><li><strong>Organisation Logistique & Administrative :</strong> Inscriptions, passations, secrétariat et délivrance des diplômes.</li><li><strong>Gestion des Jurys :</strong> Constitution et convocation des jurys d'habilitation et d'examen.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Responsable centre d'examen</span> <span class="concept-tag">DELF-DALF</span> <span class="concept-tag">Gestion de jurys</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Pilotage Institutionnel & Jurys</h3>
+<ul>
+<li><strong>Interface FEI & Université :</strong> Représentation de l'établissement auprès de FEI et du Rectorat.</li><li><strong>Audit & Conformité :</strong> Garantie du strict respect des procédures d'organisation des diplômes nationaux.</li><li><strong>Service aux Étudiants :</strong> Permettre aux étudiants internationaux de valider leur niveau pour leur cursus.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="39" aria-label="Relais MIN / Moodle (Iris) et autonomisation des collègues 1/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Relais MIN / Moodle (Iris) et autonomisation des collègues <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Posture de RUN & Relais MIN</h3>
+<ul>
+<li><strong>Référent Usages Numériques (RUN) :</strong> Intermédiaire clé entre la Maison de l'Image et du Numérique (MIN) et le DEFLE.</li><li><strong>Traduction Pédagogique :</strong> Transposer les évolutions techniques Moodle en solutions concrètes pour les cours.</li><li><strong>Veille Technico-Pédagogique :</strong> Identification des outils numériques pertinents pour le FLE et les SHS.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">RUN</span> <span class="concept-tag">Relais MIN / UT2J</span> <span class="concept-tag">Valeur ajoutée numérique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Sens Didactique du Numérique</h3>
+<ul>
+<li><strong>Priorité au Pédagogique :</strong> Refus du numérique gadget ; exigence d'une plus-value d'apprentissage démontrée.</li><li><strong>Accompagnement du Changement :</strong> Levée des freins technologiques chez les enseignants réticents.</li><li><strong>Culture Numérique Partagée :</strong> Diffusion de bonnes pratiques d'ingénierie de cours en ligne.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="40" aria-label="Relais MIN / Moodle (Iris) et autonomisation des collègues 2/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Relais MIN / Moodle (Iris) et autonomisation des collègues <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Accompagnement « Côte à Côte »</h3>
+<ul>
+<li><strong>Guidage en Présence :</strong> Séances d'accompagnement individuel ou en petit groupe au bureau ou à distance.</li><li><strong>Écoute & Empathie :</strong> Prise en compte du niveau initial de confort numérique de chaque collègue.</li><li><strong>Résolution de Problèmes Concrets :</strong> Travail direct sur l'espace de cours réel de l'enseignant.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Accompagnement côte à côte</span> <span class="concept-tag">Autonomisation</span> <span class="concept-tag">Posture non substitutive</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Pédagogie du Faire-Faire & Autonomie</h3>
+<ul>
+<li><strong>Posture Non Substitutive :</strong> Transmettre les compétences de manipulation au lieu de faire à la place du collègue.</li><li><strong>Autonomisation Progressive :</strong> Rendre le professeur capable de gérer et modifier son espace Moodle seul.</li><li><strong>Confiance Professionnelle :</strong> Valorisation des réussites techniques et de l'ingéniosité des enseignants.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="41" aria-label="Relais MIN / Moodle (Iris) et autonomisation des collègues 3/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Relais MIN / Moodle (Iris) et autonomisation des collègues <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ergonomie Pédagogique Moodle</h3>
+<ul>
+<li><strong>Clarté de la Scénarisation :</strong> Organisation visuelle des espaces Iris par blocs thématiques et chronologiques.</li><li><strong>Signalétique Homogène :</strong> Utilisation de codes visuels clairs pour repérer cours, exercices et devoirs.</li><li><strong>Accessibilité des Ressources :</strong> Veille sur la lisibilité des supports pour les étudiants allophones.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Ergonomie pédagogique</span> <span class="concept-tag">Charge cognitive (Tricot)</span> <span class="concept-tag">Moodle / Iris</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Structuration & Réduction de la Charge Cognitive</h3>
+<ul>
+<li><strong>Design Ergopédagogique :</strong> Éviter la surcharge d’informations sur les pages de cours numériques.</li><li><strong>Normalisation des Dépôts :</strong> Harmonisation des consignes de rendu d’activités pour les étudiants.</li><li><strong>Expérience Utilisateur Fluidifiée :</strong> Faciliter le repérage autonome des apprenants hors de la classe.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="42" aria-label="Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE 1/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Accompagnement des Étudiants à Distance</h3>
+<ul>
+<li><strong>Tuteur à Distance (2008-2017) :</strong> Suivi individualisé des étudiants inscrits en DU, M1 et M2 FLE (CNED / Univ. Grenoble Alpes).</li><li><strong>Publics Adultes & Éloignés :</strong> Prise en charge d’apprenants en reconversion ou résidant à l'étranger.</li><li><strong>Ingénierie du Suivi Asynchrone :</strong> Conduite des échanges via forums, messagerie et retours de devoirs.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Tutorat à distance</span> <span class="concept-tag">CNED / UGA</span> <span class="concept-tag">Suivi multidimensionnel</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Les 4 Dimensions du Suivi Tuteur</h3>
+<ul>
+<li><strong>1. Soutien Pédagogique :</strong> Élucidation des contenus conceptuels et correction détaillée des travaux.</li><li><strong>2. Soutien Méthodologique :</strong> Aide à l'organisation du travail personnel et au calendrier d'étude.</li><li><strong>3. Soutien Motivationnel :</strong> Encouragements et rupture de l'isolement de l'apprenant à distance.</li><li><strong>4. Soutien Technico-Administratif :</strong> Orientation dans l'usage des plateformes et procédures.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="43" aria-label="Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE 2/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Prévention de la Rupture & Isolement</h3>
+<ul>
+<li><strong>Détection des Signaux Faibles :</strong> Identification précoce des décrochages par l'analyse de l'activité en ligne.</li><li><strong>Relance Bienveillante :</strong> Prise de contact proactive auprès des étudiants silencieux.</li><li><strong>Gestion de la Frustration :</strong> Accompagnement face aux blocages techniques ou conceptuels.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Persévérance</span> <span class="concept-tag">Prévention du décrochage</span> <span class="concept-tag">Feedback motivationnel</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Feedback Régulier & Motivation</h3>
+<ul>
+<li><strong>Retours Annotés Approfondis :</strong> Correction personnalisée orientée vers le conseil de progression.</li><li><strong>Maintien de l'Engagement :</strong> Valorisation des acquis pour soutenir la persévérance dans la formation.</li><li><strong>Flexibilité de l'Accompagnement :</strong> Adaptation de la posture tutorale au rythme propre de chaque adulte.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="44" aria-label="Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE 3/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Capitalisation des Postures d'Ingénierie FOAD</h3>
+<ul>
+<li><strong>Matrice d'Expérience FOAD :</strong> Inscription de près de 10 ans de tutorat CNED dans l'expertise universitaire.</li><li><strong>Modélisation du Tutorat :</strong> Rédaction de guides de conseils pour les nouveaux tuteurs en ligne.</li><li><strong>Transposition à l'Université :</strong> Réinjection des principes de la FOAD dans les cours hybrides de l'UT2J.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">FOAD</span> <span class="concept-tag">Présence à distance</span> <span class="concept-tag">Capitalisation FOAD</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Médiation Numérique Asynchrone</h3>
+<ul>
+<li><strong>Art d’Animer les Forums :</strong> Relance des débats, synthèse des contributions et clarification des notions.</li><li><strong>Présence Pédagogique à Distance :</strong> Incarner une présence humaine chaleureuse et réactive derrière l'écran.</li><li><strong>Pérennité des Pratiques :</strong> Fondement de la posture d'accompagnateur numérique développée ultérieurement.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="45" aria-label="Hybridation, H5P et usages critiques de l'IA générative 1/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Hybridation, H5P et usages critiques de l'IA générative <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Bascule à Distance d'Urgence</h3>
+<ul>
+<li><strong>Gestion de Crise Sanitaire (2020) :</strong> Soutien immédiat et quotidien aux enseignants lors du confinement.</li><li><strong>Continuité Pédagogique :</strong> Assistance technique et scénaristique pour transposer les cours en virtuel.</li><li><strong>Solidarité Professionnelle :</strong> Animation de permanences d'entraide pour sécuriser les collègues.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Continuité pédagogique</span> <span class="concept-tag">Hybridation d'urgence</span> <span class="concept-tag">Résilience numérique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Résilience & Pérennisation Hybride</h3>
+<ul>
+<li><strong>Transformation Durable :</strong> Capitalisation des acquis de crise pour faire évoluer les enseignements.</li><li><strong>Développement de l'Hybridation :</strong> Structuration de parcours combinant présentiel enrichi et distanciel.</li><li><strong>Résilience du Département :</strong> Renforcement de l'agilité numérique collective au DEFLE.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="46" aria-label="Hybridation, H5P et usages critiques de l'IA générative 2/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Hybridation, H5P et usages critiques de l'IA générative <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Médiatisation Enrichie H5P</h3>
+<ul>
+<li><strong>Intégration d’H5P sur Moodle :</strong> Création et promotion d’activités numériques interactives variées.</li><li><strong>Diversité des Formats :</strong> Vidéos interactives, cartes mémoire, textes à trous, quiz autocorrectifs.</li><li><strong>Apprentissage Actif :</strong> Transformation de la posture d’écoute passive en engagement manipulatoire.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Modules H5P</span> <span class="concept-tag">Interactivité</span> <span class="concept-tag">Auto-évaluation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Auto-apprentissage & Interactivity</h3>
+<ul>
+<li><strong>Feedback Immédiat Autocorrectif :</strong> Permettre à l’étudiant de tester ses connaissances en autonomie.</li><li><strong>Différenciation des Parcours :</strong> Offrir des entraînements modulables selon les besoins individuels.</li><li><strong>Banque d’Activités H5P :</strong> Mutualisation des exercices créés au bénéfice de toute l’équipe.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="47" aria-label="Hybridation, H5P et usages critiques de l'IA générative 3/3">
+<button class="pill back" data-go="5">← Retour à Tutorat méthodologique</button>
+<div class="kicker" style="left:110px;top:120px">Tutorat méthodologique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Hybridation, H5P et usages critiques de l'IA générative <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Accompagnement face à l'IA Générative</h3>
+<ul>
+<li><strong>Sensibilisation aux LLM :</strong> Information et formation des collègues aux opportunités et risques de l'IA.</li><li><strong>Usages Pédagogiques Réfléchis :</strong> Utilisation de l'IA comme assistant de scénarisation et d'idées.</li><li><strong>Éthique & Intégrité Académique :</strong> Réflexion sur les dérives du plagiat et de la tricherie.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">IA générative</span> <span class="concept-tag">Éthique académique</span> <span class="concept-tag">Rénovation des évaluations</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Rénovation des Évaluations & Éthique</h3>
+<ul>
+<li><strong>Repenser l'Évaluation à l'Ère de l'IA :</strong> Déplacement du contrôle vers des épreuves orales et situées.</li><li><strong>Développement du Sens Critique :</strong> Entraîner les étudiants à analyser et corriger les productions d'IA.</li><li><strong>Veille Continue :</strong> Suivi des évolutions rapides des outils génératifs pour l’enseignement supérieur.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="48" aria-label="Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 1/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Architecture du Dispositif Hybride</h3>
+<ul>
+<li><strong>Ingénierie Partenariale Internationale :</strong> Conception de la maquette d'une mineure FLE hybride.</li><li><strong>Partenariat Stratégique :</strong> Coopération entre l'UT2J, le Consulat Général de France et Al-Quds Open.</li><li><strong>Publics Cibles :</strong> Étudiants palestiniens à distance répartis sur plusieurs centres d’enseignement.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Ingénierie internationale</span> <span class="concept-tag">Mineure FLE hybride</span> <span class="concept-tag">Al-Quds Open</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Ingénierie du Partenariat International</h3>
+<ul>
+<li><strong>Cadre Institutionnel :</strong> Rédaction des conventions bilatérales et articulation des diplômes.</li><li><strong>Maquette Pédagogique Sur-Mesure :</strong> Intégration de cours en ligne et de regroupements présentiels.</li><li><strong>Adaptation au Contexte Local :</strong> Prise en compte des contraintes géopolitiques de mobilité des étudiants.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="49" aria-label="Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 2/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Formation des Conceptrices & Techniciens</h3>
+<ul>
+<li><strong>Formation d’Acteurs à Ramallah & Toulouse :</strong> Animation de stages intensifs pour les équipes palestiniennes.</li><li><strong>Ingénierie de la Scénarisation :</strong> Formation des enseignantes à la médiatisation de cours sur Moodle.</li><li><strong>Compétences Techniques :</strong> Accompagnement des informaticiens locaux à la gestion de la plateforme.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Transfert de compétences</span> <span class="concept-tag">Formation d'acteurs</span> <span class="concept-tag">Autonomie locale</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Transfert de Compétences & Autonomie Locale</h3>
+<ul>
+<li><strong>Transfert de Savoir-Faire :</strong> Rendre l’équipe locale autonome dans la création et l’administration.</li><li><strong>Posture de Co-Concepteur :</strong> Travail collaboratif d'égal à égal dans l'élaboration des ressources.</li><li><strong>Pérennité du Dispositif :</strong> Garantie du maintien de la formation par les acteurs locaux après le projet.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="50" aria-label="Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 3/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Déploiement & Évaluation d'Impact</h3>
+<ul>
+<li><strong>Pilotage Opérationnel sur 3 Ans :</strong> Suivi continu des cohortes d'étudiants inscrits dans la mineure.</li><li><strong>Évaluation de la Qualité :</strong> Mesure des taux de réussite et de la satisfaction des apprenants.</li><li><strong>Régulation Didactique :</strong> Ajustement des contenus en ligne d'après les retours du terrain.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Évaluation d'impact</span> <span class="concept-tag">Pérennisation</span> <span class="concept-tag">Rayonnement international</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Pérennisation de la Coopération</h3>
+<ul>
+<li><strong>Succès Institutionnel :</strong> Félicitations des autorités diplomatiques et universitaires françaises.</li><li><strong>Modèle d'Ingénierie Transférable :</strong> Utilisation de cette expérience comme référence de coopération hybride.</li><li><strong>Rayonnement International de l’UT2J :</strong> Renforcement de l'expertise de l'établissement au Proche-Orient.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="51" aria-label="Programme Lund (Suède) : maquette sur mesure, validation par les instances 1/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programme Lund (Suède) : maquette sur mesure, validation par les instances <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ingénierie du Sur-Mesure Académique</h3>
+<ul>
+<li><strong>Programme International Sur-Mesure (2022-2024) :</strong> Conception d'un parcours d'accueil pour étudiants suédois.</li><li><strong>Partenariat Université de Lund :</strong> Dialogue direct avec les responsables du département de français de Lund.</li><li><strong>Cahier des Charges Exigeant :</strong> Alliance de renforcement linguistique, d'immersion et de culture.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Sur-mesure académique</span> <span class="concept-tag">Université de Lund</span> <span class="concept-tag">Crédits ECTS</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Concertation & Alignement ECTS</h3>
+<ul>
+<li><strong>Alignement des Crédits ECTS :</strong> Conversion rigoureuse des volumes horaires et des acquis d'apprentissage.</li><li><strong>Reconnaissance Académique :</strong> Garantie du transfert intégral des notes pour le diplôme suédois.</li><li><strong>Sur-Mesure Pédagogique :</strong> Création de modules spécifiques adaptés aux profils des étudiants scandinaves.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="52" aria-label="Programme Lund (Suède) : maquette sur mesure, validation par les instances 2/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programme Lund (Suède) : maquette sur mesure, validation par les instances <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Circuit d'Accréditation Institutionnelle</h3>
+<ul>
+<li><strong>Rédaction du Dossier d'Habilitation :</strong> Montage complet de la maquette pédagogique et financière.</li><li><strong>Pilotage de l'Accréditation :</strong> Présentation et défense du projet devant les instances de l'UT2J.</li><li><strong>Validation Administrative :</strong> Passage réussi en Conseil de Département, UFR, CFVU et Conseil d'Administration.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Gouvernance universitaire</span> <span class="concept-tag">Accréditation CFVU/CA</span> <span class="concept-tag">Convention internationale</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Validation CFVU / CA UT2J</h3>
+<ul>
+<li><strong>Conformité Réglementaire :</strong> Inscription officielle du programme dans l'offre de formation de l'université.</li><li><strong>Sécurisation Juridique :</strong> Finalisation de la convention bilatérale d'accueil d'étudiants.</li><li><strong>Ingénierie de Gouvernance :</strong> Maîtrise des rouages administratifs et décisionnels universitaires.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="53" aria-label="Programme Lund (Suède) : maquette sur mesure, validation par les instances 3/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programme Lund (Suède) : maquette sur mesure, validation par les instances <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Déploiement & Première Promotion 2023</h3>
+<ul>
+<li><strong>Accueil de la Cohorte Inaugurale (2023-2024) :</strong> Coordination pédagogique et logistique de l'arrivée.</li><li><strong>Suivi Personnalisé :</strong> Accompagnement de l'intégration académique et culturelle des étudiants suédois.</li><li><strong>Animation de l’Équipe Enseignante :</strong> Encadrement des professeurs intervenant dans le programme.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Gestion de cohorte</span> <span class="concept-tag">Assurance qualité</span> <span class="concept-tag">Mobilité entrante</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Bilan Qualité & Mobilité Entrante</h3>
+<ul>
+<li><strong>Évaluation Qualité :</strong> Retours extrêmement positifs des étudiants et des autorités de Lund.</li><li><strong>Pérennisation de l'Accord :</strong> Reconduction du programme pour les années universitaires suivantes.</li><li><strong>Attractivité Internationale :</strong> Valorisation du savoir-faire d'ingénierie d'accueil de l'UT2J.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="54" aria-label="Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) 1/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Dispositif Propédeutique SHS</h3>
+<ul>
+<li><strong>Classe Préparatoire / Internationale SHS :</strong> Conception d'un cursus passerelle pour étudiants internationaux.</li><li><strong>Réduction de l'Échec en L1/SHS :</strong> Préparation intensive aux exigences linguistiques et disciplinaires.</li><li><strong>Programme Malaisie (Mara/KPM) :</strong> Accompagnement des promotions d'étudiants malaisiens préparant leur départ.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Propédeutique SHS</span> <span class="concept-tag">Programme Malaisie</span> <span class="concept-tag">Acculturation MTU</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Acculturation Méthodologique & MTU</h3>
+<ul>
+<li><strong>Méthodologie du Travail Universitaire (MTU) :</strong> Enseignement de la dissertation, synthèse et prise de notes.</li><li><strong>Acculturation Académique :</strong> Immersion dans les codes et implicites de l'université française.</li><li><strong>Soutien à la Réussite :</strong> Développement des compétences méthodologiques indispensables au succès en L/M.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="55" aria-label="Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) 2/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Direction Pédagogique Pluridisciplinaire</h3>
+<ul>
+<li><strong>Coordination d'Équipe Mixte :</strong> Animation d'enseignants de FLE et d'enseignants-chercheurs en SHS.</li><li><strong>Interdisciplinarité :</strong> Articulation des cours de langue avec les cours d'histoire, sociologie, psychologie.</li><li><strong>Co-conception des Cours :</strong> Harmonisation des exigences disciplinaires pour les adapter aux allophones.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Pluridisciplinarité</span> <span class="concept-tag">Dialogue inter-composantes</span> <span class="concept-tag">Trèfle (2006)</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Concertation FLE & Enseignants-Chercheurs</h3>
+<ul>
+<li><strong>Dialogue Inter-Composantes :</strong> Pont entre le centre de FLE et les UFR de Sciences Humaines.</li><li><strong>Sensibilisation des EC :</strong> Formateurs et enseignants-chercheurs sensibilisés aux besoins des allophones.</li><li><strong>Création du Réseau Trèfle (2006) :</strong> Fondateur de l'organisme de formation et d'ingénierie Trèfle.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="56" aria-label="Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) 3/3">
+<button class="pill back" data-go="6">← Retour à Ingénierie de formation</button>
+<div class="kicker" style="left:110px;top:120px">Ingénierie de formation</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Mesure de la Réussite Étudiante</h3>
+<ul>
+<li><strong>Suivi des Trajectoires :</strong> Analyse du taux d'intégration et de réussite des diplômés en Licence 2/3.</li><li><strong>Indicateurs de Succès :</strong> Diminution drastique du taux d'abandon en première année universitaire.</li><li><strong>Retours d'Expérience Étudiants :</strong> Témoignages confirmant le rôle tremplin de la Classe Internationale.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Réussite étudiante</span> <span class="concept-tag">Suivi de cohorte</span> <span class="concept-tag">Modèle transférable</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Capitalisation & Modèle Transférable</h3>
+<ul>
+<li><strong>Modèle Propédeutique Transférable :</strong> Duplication des principes pour d'autres partenariats internationaux.</li><li><strong>Pérennité des Protocoles :</strong> Capitalisation des guides méthodologiques au sein du département.</li><li><strong>Reconnaissance Institutionnelle :</strong> Modèle salué pour son efficacité dans la politique d'accueil de l'UT2J.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="57" aria-label="Accompagnement des MCF néo-entrants / stagiaires 1/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Accompagnement des MCF néo-entrants / stagiaires <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Posture d'Accompagnateur (Conseiller UT2J)</h3>
+<ul>
+<li><strong>Conseiller Pédagogique UT2J (depuis 2021) :</strong> Accompagnement des enseignants-chercheurs (MCF néo-entrants).</li><li><strong>Posture de Conseil Non Évaluative :</strong> Garantir une totale étanchéité par rapport aux jurys de titularisation.</li><li><strong>Bienveillance & Écoute :</strong> Offrir un espace d'échange sécurisé pour aborder les difficultés d'enseignement.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Conseiller pédagogique UT2J</span> <span class="concept-tag">Tiers de confiance</span> <span class="concept-tag">Posture non évaluative</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Tiers de Confiance & Écoute Active</h3>
+<ul>
+<li><strong>Posture de Tiers de Confiance :</strong> Relation de pair à pair fondée sur la confidentialité et l'empathie.</li><li><strong>Écoute Active & Diagnostique :</strong> Aider l'enseignant à formuler lui-même ses besoins et priorités.</li><li><strong>Démystification de la Pédagogie :</strong> Rassurer les nouveaux collègues sur leur légitimité d’enseignant.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="58" aria-label="Accompagnement des MCF néo-entrants / stagiaires 2/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Accompagnement des MCF néo-entrants / stagiaires <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Diagnostic des Besoins de Formation</h3>
+<ul>
+<li><strong>Co-construction du Parcours :</strong> Élaboration du plan de formation individuel du MCF stagiaire.</li><li><strong>Analyse des Contextes d'Enseignement :</strong> Prise en compte de la taille des amphis, des TD et des disciplines.</li><li><strong>Ciblage des Priorités :</strong> Gestion de la voix, scénarisation, évaluation et dynamique de groupe.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Analyse des besoins</span> <span class="concept-tag">10 compétences EC (UCLouvain)</span> <span class="concept-tag">Parcours individuel</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Référentiel des 10 Compétences EC (UCLouvain)</h3>
+<ul>
+<li><strong>Appui sur le Référentiel UCLouvain (2005) :</strong> Mobilisation des 10 compétences de l'enseignant universitaire.</li><li><strong>Auto-Positionnement :</strong> Grille de réflexion permettant au MCF d'identifier ses axes de progrès.</li><li><strong>Professionnalisation Métier :</strong> Inscription de l'enseignement comme dimension à part entière de la carrière.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="59" aria-label="Accompagnement des MCF néo-entrants / stagiaires 3/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Accompagnement des MCF néo-entrants / stagiaires <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Soutien à la Transition de Carrière</h3>
+<ul>
+<li><strong>Articulation Recherche / Enseignement :</strong> Accompagner le double rôle parfois conflictuel du chercheur-enseignant.</li><li><strong>Gestion du Temps & du Stress :</strong> Conseils d'ingénierie pour préserver du temps de recherche.</li><li><strong>Développement de l’Identité :</strong> Soutien à la construction d’une posture d’enseignant-chercheur épanoui.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Identité professionnelle</span> <span class="concept-tag">Retours d'observation</span> <span class="concept-tag">Équilibre recherche/enseignement</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Analyse Réflexive & Retours d'Observation</h3>
+<ul>
+<li><strong>Observations de Classe Bienveillantes :</strong> Visites dans les cours du MCF suivies d'un entretien réflexif.</li><li><strong>Miroir Pédagogique :</strong> Description factuelle des séances pour faire émerger des prises de conscience.</li><li><strong>Évolution Constatée :</strong> Transformation positive mesurable de l’interaction avec les étudiants.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="60" aria-label="Veille sur l'Approche Par Compétences (APC) et Réseau RAP 1/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Veille sur l'Approche Par Compétences (APC) et Réseau RAP <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Réseau RAP (Accompagnateurs Pédagogiques)</h3>
+<ul>
+<li><strong>Membre Actif du Réseau RAP :</strong> Participation au Réseau des Accompagnateurs Pédagogiques toulousain.</li><li><strong>Inter-Établissements :</strong> Échanges réguliers avec les ingénieurs de l'UT2J, SiUP, INSA, INP, ICT.</li><li><strong>Communauté de Pratique :</strong> Mutualisation des outils, méthodes et retours d'expérience de conseil.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Réseau RAP</span> <span class="concept-tag">Communauté de pratique</span> <span class="concept-tag">Veille pédagogique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Veille Régionale & Newsletter RAP</h3>
+<ul>
+<li><strong>Comité Éditorial :</strong> Contribution à la rédaction et à la diffusion de la veille pédagogique régionale.</li><li><strong>Veille Thématique :</strong> Suivi des publications et innovations en pédagogie de l’enseignement supérieur.</li><li><strong>Diffusion de la Culture Sup' :</strong> Partage de pépites didactiques au bénéfice de la communauté enseignante.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="61" aria-label="Veille sur l'Approche Par Compétences (APC) et Réseau RAP 2/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Veille sur l'Approche Par Compétences (APC) et Réseau RAP <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Acculturation à l'APC dans le Supérieur</h3>
+<ul>
+<li><strong>Accompagnement de la Transition APC :</strong> Formation et acculturation des équipes à l'Approche Par Compétences.</li><li><strong>Journées Avenir(S) & SiUP :</strong> Participation active aux ateliers nationaux et régionaux de réflexion APC.</li><li><strong>Démystification du Vocabulaire :</strong> Traduction accessible des concepts de blocs, composantes et niveaux.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Approche Par Compétences (APC)</span> <span class="concept-tag">Acquis d'Apprentissage Visés</span> <span class="concept-tag">Rénovation de diplômes</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Rénovation des Diplômes & Acquis d'Apprentissage</h3>
+<ul>
+<li><strong>Écriture des Acquis d’Apprentissage (AAV) :</strong> Guidage des enseignants dans la formulation des AAV.</li><li><strong>Décomposition des Maquettes :</strong> Structuration des parcours en compétences cibles mesurables.</li><li><strong>Alignement APC :</strong> Garantir que les évaluations certifient l'acquisition réelle des compétences du bloc.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="62" aria-label="Veille sur l'Approche Par Compétences (APC) et Réseau RAP 3/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Veille sur l'Approche Par Compétences (APC) et Réseau RAP <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Transformation des Pratiques Universitaires</h3>
+<ul>
+<li><strong>Conseil face aux Mutations :</strong> Accompagnement des cursus face aux enjeux d’hybridation et d'inclusivité.</li><li><strong>Transition Écologique & Pédagogie :</strong> Réflexion sur l'intégration des enjeux TPED dans les cours.</li><li><strong>Flexibilisation des Cursus :</strong> Soutien à la modularisation et à la personnalisation des parcours étudiants.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Transformation universitaire</span> <span class="concept-tag">Flexibilisation</span> <span class="concept-tag">Conseil stratégique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Conseil Stratégique d'Établissement</h3>
+<ul>
+<li><strong>Appui aux Décideurs :</strong> Éclairage pédagogique auprès des directions d'UFR et de départements.</li><li><strong>Pérennité des Transformations :</strong> Inscrire les évolutions de pratiques dans la durée et les maquettes.</li><li><strong>Posture de Démonstrateur :</strong> Diffuser l'exemplarité de l'ingénierie pédagogique à l'échelle de l'université.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="63" aria-label="Analyse de pratiques et concepts universitaires 1/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Analyse de pratiques et concepts universitaires <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ateliers d'Analyse de Pratiques (APP)</h3>
+<ul>
+<li><strong>Animation de Groupes d'APP :</strong> Conduite de séances de pratique réflexive pour enseignants du supérieur.</li><li><strong>Méthodologie Structurée :</strong> Étapes rigoureuses d'exposé d'une situation, questionnement et hypothèses.</li><li><strong>Intelligence Collective :</strong> Faire émerger des solutions inédites apportées par le groupe de pairs.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Analyse de Pratiques Professionnelles (APP)</span> <span class="concept-tag">Travail réel (Clot 1999)</span> <span class="concept-tag">Clinique de l'activité</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Travail Réel & Clinique de l'Activité (Clot)</h3>
+<ul>
+<li><strong>Concept du Travail Réel (Yves Clot, 1999) :</strong> Analyse des écarts entre le travail prescrit et le vécus de classe.</li><li><strong>Mise en Mots de l’Activité :</strong> Permettre aux enseignants de libérer la parole sur leurs dilemmes de métier.</li><li><strong>Pouvoir d’Agir Retrouvé :</strong> Renforcer le sentiment d'efficacité et la santé au travail des collègues.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="64" aria-label="Analyse de pratiques et concepts universitaires 2/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Analyse de pratiques et concepts universitaires <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Ludo-pédagogie & Serious Games (« L'Antidote »)</h3>
+<ul>
+<li><strong>Mobilisation du Jeu en Formation :</strong> Utilisation de jeux de cartes et serious games pour formateurs.</li><li><strong>Jeu « L'Antidote » (SiUP) :</strong> Exploration ludique des concepts complexes de la pédagogie universitaire.</li><li><strong>Détour Didactique Ludique :</strong> Lever les inhibitions et susciter le débat par la mise en situation de jeu.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Ludo-pédagogie</span> <span class="concept-tag">Serious Game « L'Antidote »</span> <span class="concept-tag">Ancrage mémoriel</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Ancrage Mémoriel & Formations SiUP</h3>
+<ul>
+<li><strong>Engagement & Plaisir d’Apprendre :</strong> Renforcer l'ancrage mémoriel des théories par le jeu.</li><li><strong>Co-conception Ludique :</strong> Adaptation de règles de jeu pour aborder des problématiques de cours précises.</li><li><strong>Formateur Ludo-Pédagogue :</strong> Modélisation de l'usage du jeu pour que les enseignants l'adoptent.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="65" aria-label="Analyse de pratiques et concepts universitaires 3/3">
+<button class="pill back" data-go="7">← Retour à Conseil pédagogique</button>
+<div class="kicker" style="left:110px;top:120px">Conseil pédagogique</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Analyse de pratiques et concepts universitaires <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Bilan d'Impact du Conseil Pédagogique</h3>
+<ul>
+<li><strong>Mesure Qualitativée de l’Accompagnement :</strong> Recueil des témoignages et retours d'expérience des MCF accompagnés.</li><li><strong>Valorisation des Progrès :</strong> Mise en lumière des transformations réussies dans les amphis et TD.</li><li><strong>Reconnaissance du Métier :</strong> Consolidation de la fonction de conseiller pédagogique à l'UT2J.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Bilan d'impact</span> <span class="concept-tag">Pérennisation du conseil</span> <span class="concept-tag">VAE Master IPEF-ENS</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Évaluation Qualitative & Pérennité</h3>
+<ul>
+<li><strong>Pérennisation du Conseil :</strong> Démontrer l'impact positif du conseil sur le climat d'enseignement.</li><li><strong>Culture d’Établissement :</strong> Ancrer durablement le réflexe du conseil pédagogique dans l'université.</li><li><strong>Synthèse d'Expertise :</strong> Inscription de cette pratique au cœur de la VAE Master IPEF-ENS (2026).</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="66" aria-label="Grilles critériées, alignement pédagogique et posture réflexive 1/3">
+<button class="pill back" data-go="8">← Retour à Analyse de pratiques</button>
+<div class="kicker" style="left:110px;top:120px">Analyse de pratiques</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Grilles critériées, alignement pédagogique et posture réflexive <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Alignement Pédagogique & Évaluation Critériée</h3>
+<ul>
+<li><strong>Cohérence Systémique :</strong> Mobilisation de l'alignement pédagogique de Biggs dans l'analyse de pratiques.</li><li><strong>Objectivation de la Notation :</strong> Utilisation de rubriques critériées pour réduire la part de subjectivité.</li><li><strong>Transparence des Attentes :</strong> Explicitation des descripteurs pour favoriser l'auto-évaluation.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Alignement pédagogique</span> <span class="concept-tag">Grilles critériées</span> <span class="concept-tag">Équité</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Transparence & Équité</h3>
+<ul>
+<li><strong>Équité Évaluative :</strong> Garantie de conditions de correction équitables et comparables.</li><li><strong>Pratique Réflexive d'Équipe :</strong> Analyse collective des notes pour réguler les épreuves.</li><li><strong>Confiance des Éléves :</strong> Diminution du sentiment d’injustice face aux contrôles.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="67" aria-label="Grilles critériées, alignement pédagogique et posture réflexive 2/3">
+<button class="pill back" data-go="8">← Retour à Analyse de pratiques</button>
+<div class="kicker" style="left:110px;top:120px">Analyse de pratiques</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Grilles critériées, alignement pédagogique et posture réflexive <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Formation « Évaluer à l'ère de l'IA » (SiUP 2026)</h3>
+<ul>
+<li><strong>Animation de Formations SiUP :</strong> Concepteur et animateur du module « Évaluer à l'ère de l'IA » (avril-mai 2026).</li><li><strong>Repenser la Docimologie :</strong> Adapter les modalités d'évaluation face aux outils génératifs.</li><li><strong>Épreuves Inviolables :</strong> Privilégier les évaluations de processus, orales ou en classe.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">SiUP 2026</span> <span class="concept-tag">Évaluer à l'ère de l'IA</span> <span class="concept-tag">Rénovation docimologique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Rénovation des Épreuves & Intégrité</h3>
+<ul>
+<li><strong>Intégrité Académique :</strong> Concilier l'usage de l'IA avec la garantie des apprentissages réels.</li><li><strong>Accompagnement des Enseignants :</strong> Proposer des solutions concrètes de rénovation de contrôles.</li><li><strong>Veille Régionale SiUP :</strong> Diffusion des recommandations au sein du réseau d'enseignement supérieur.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="68" aria-label="Grilles critériées, alignement pédagogique et posture réflexive 3/3">
+<button class="pill back" data-go="8">← Retour à Analyse de pratiques</button>
+<div class="kicker" style="left:110px;top:120px">Analyse de pratiques</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Grilles critériées, alignement pédagogique et posture réflexive <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Perspectives d'Accompagnement Réflexif</h3>
+<ul>
+<li><strong>Généralisation de l'APP :</strong> Étendre les ateliers d'analyse de pratiques à d'autres composantes.</li><li><strong>Postures de Formateur-Accompagnateur :</strong> Développer la posture réflexive chez tous les responsables d'UE.</li><li><strong>Qualité de l'Enseignement :</strong> Soutenir le développement professionnel continu des enseignants.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Analyse de pratiques</span> <span class="concept-tag">Développement professionnel</span> <span class="concept-tag">Qualité</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Posture d'Accompagnateur Réflexif</h3>
+<ul>
+<li><strong>Ancrage Institutionnel :</strong> Inscrire l'analyse de pratiques comme pilier de la politique pédagogique.</li><li><strong>Valorisation des Pratiques :</strong> Mettre en avant les innovations et réussites du terrain.</li><li><strong>Épanouissement Enseignant :</strong> Favoriser le bien-être et le sentiment d'efficacité personnelle.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="69" aria-label="Solutions EdTech : Moodle, H5P et IA générative 1/3">
+<button class="pill back" data-go="9">← Retour à Les solutions EdTech</button>
+<div class="kicker" style="left:110px;top:120px">Les solutions EdTech</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Solutions EdTech : Moodle, H5P et IA générative <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Référent Usages Numériques (Moodle, H5P)</h3>
+<ul>
+<li><strong>Expertise Dix Ans RUN :</strong> Référent usages numériques au DEFLE ; maîtrise experte du LMS Moodle (Iris).</li><li><strong>Interactivité H5P :</strong> Conception de banques de modules interactifs autocorrectifs.</li><li><strong>Accompagnement de Pro proximité :</strong> Guidage bienveillant des collègues dans l'appropriation des outils.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">EdTech</span> <span class="concept-tag">Moodle / Iris</span> <span class="concept-tag">H5P</span> <span class="concept-tag">Valeur ajoutée</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Valeur Ajoutée Pédagogique</h3>
+<ul>
+<li><strong>Usage Raisonné de la Technologie :</strong> Mettre la technologie au service strict des objectifs d'apprentissage.</li><li><strong>Ergonomie des Espaces :</strong> Structuration claire des cours numériques pour limiter la charge cognitive.</li><li><strong>Accessibilité & Inclusivité :</strong> Veiller à l'universalité d'accès aux ressources en ligne.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="70" aria-label="Solutions EdTech : Moodle, H5P et IA générative 2/3">
+<button class="pill back" data-go="9">← Retour à Les solutions EdTech</button>
+<div class="kicker" style="left:110px;top:120px">Les solutions EdTech</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Solutions EdTech : Moodle, H5P et IA générative <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Concevoir un Programme avec l'IA (INSPÉ)</h3>
+<ul>
+<li><strong>Enseignement en Master Didalap :</strong> Module « Concevoir un programme avec l'IA : questions à se poser ».</li><li><strong>Ingénierie Augmentée par l'IA :</strong> Exploitation des LLM pour générer des idées de séquences et exercices.</li><li><strong>Questionnement Didactique :</strong> Inciter les futurs formateurs à garder le contrôle critique du scénario.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">IA à l'INSPÉ</span> <span class="concept-tag">Master Didalap</span> <span class="concept-tag">Prompt engineering</span> <span class="concept-tag">Esprit critique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Posture Critiques & Questionnement Didactique</h3>
+<ul>
+<li><strong>Analyse des Biais des Prompting :</strong> Apprendre à prompt et à vérifier rigoureusement les contenus générés.</li><li><strong>Conservation de la Valeur Humaine :</strong> Affirmer le rôle irremplaçable de l’enseignant dans la médiation.</li><li><strong>Créativité Pédagogique :</strong> Utiliser l'IA comme partenaire de remue-méninges didactique.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="71" aria-label="Solutions EdTech : Moodle, H5P et IA générative 3/3">
+<button class="pill back" data-go="9">← Retour à Les solutions EdTech</button>
+<div class="kicker" style="left:110px;top:120px">Les solutions EdTech</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Solutions EdTech : Moodle, H5P et IA générative <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Veille Technologique & Outils Émergents</h3>
+<ul>
+<li><strong>Veille Continue EdTech :</strong> Test et évaluation constante des nouveaux outils d'apprentissage numérique.</li><li><strong>IA Génératives Multimodales :</strong> Exploration des usages des IA texte, image et audio pour la classe.</li><li><strong>Sensibilisation aux Enjeux :</strong> Information des équipes sur les évolutions technologiques majeures.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Veille EdTech</span> <span class="concept-tag">IA multimodale</span> <span class="concept-tag">Éthique numérique</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Éthique & Accompagnement au Changement</h3>
+<ul>
+<li><strong>Sobriété & Éthique Numérique :</strong> Réflexion sur l'impact environnemental et la protection des données.</li><li><strong>Accompagnement Stratégique :</strong> Inscrire les EdTech dans une vision pédagogique globale et humaine.</li><li><strong>Partage de Ressources :</strong> Diffusion de guides pratiques et tutoriels à l'échelle de l'université.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+<section class="slide mini" data-index="72" aria-label="Concepts et théories clés de la pédagogie universitaire 1/3">
+<button class="pill back" data-go="10">← Retour à Les concepts de la pédagogie de l'enseignement supérieur</button>
+<div class="kicker" style="left:110px;top:120px">Les concepts de la pédagogie de l'enseignement supérieur</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Concepts et théories clés de la pédagogie universitaire <span class="count">1/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Serious Game « University of Utopia » (SiUP)</h3>
+<ul>
+<li><strong>Formation SiUP (2022) :</strong> Utilisation du jeu de cartes « University of Utopia » avec les enseignants.</li><li><strong>Modélisation de la Pédagogie Sup' :</strong> Simulation ludique des choix stratégiques d'un cours universitaire.</li><li><strong>Mise en Débat des Modèles :</strong> Déclenchement de discussions riches sur les postures d'enseignement.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">University of Utopia</span> <span class="concept-tag">SiUP 2022</span> <span class="concept-tag">Serious Game</span> <span class="concept-tag">Modélisation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Détour Ludique & Modélisation</h3>
+<ul>
+<li><strong>Lever les Inhibitions :</strong> Utiliser la fiction du jeu pour aborder sans tabou les difficultés de cours.</li><li><strong>Appropriation des Concepts :</strong> Faciliter la compréhension des notions d'alignement, d'évaluation et de charge.</li><li><strong>Culture Commune Sup' :</strong> Co-construire un langage partagé au sein de la communauté d'enseignants.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<span></span>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="73" aria-label="Concepts et théories clés de la pédagogie universitaire 2/3">
+<button class="pill back" data-go="10">← Retour à Les concepts de la pédagogie de l'enseignement supérieur</button>
+<div class="kicker" style="left:110px;top:120px">Les concepts de la pédagogie de l'enseignement supérieur</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Concepts et théories clés de la pédagogie universitaire <span class="count">2/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Référentiel des 10 Compétences EC (UCLouvain)</h3>
+<ul>
+<li><strong>Mobilisation du Référentiel UCLouvain :</strong> Cadre d'analyse des compétences de l'enseignant-chercheur.</li><li><strong>Dimensions du Métier :</strong> Conception, animation, évaluation, accompagnement, innovation, recherche.</li><li><strong>Auto-Évaluation Accompagnée :</strong> Outil de positionnement pour le conseil pédagogique des MCF.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">10 compétences UCLouvain</span> <span class="concept-tag">Référentiel EC</span> <span class="concept-tag">Professionnalisation</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Professionnalisation des Enseignants</h3>
+<ul>
+<li><strong>Valorisation de la Fonction Enseignement :</strong> Donner à l'enseignement une égale dignité qu'à la recherche.</li><li><strong>Développement de Compétences :</strong> Inscrire le parcours de l'enseignant dans une progression continue.</li><li><strong>Légitimité Institutionnelle :</strong> S'appuyer sur des référentiels internationaux éprouvés.</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<button class="pill next" data-nav="1">Suivant →</button>
+</div>
+</section>
+
+<section class="slide mini" data-index="74" aria-label="Concepts et théories clés de la pédagogie universitaire 3/3">
+<button class="pill back" data-go="10">← Retour à Les concepts de la pédagogie de l'enseignement supérieur</button>
+<div class="kicker" style="left:110px;top:120px">Les concepts de la pédagogie de l'enseignement supérieur</div>
+<h2 class="title" style="left:110px;top:175px;width:1700px;font-size:46px">Concepts et théories clés de la pédagogie universitaire <span class="count">3/3</span></h2>
+
+<div class="col" style="left:110px;top:260px">
+<h3>Charge Cognitive, Motivation & Innovation (Tricot)</h3>
+<ul>
+<li><strong>Apports d'André Tricot (2017) :</strong> Prise en compte de la charge cognitive et de l'ergonomie dans la conception.</li><li><strong>Leviers de la Motivation (Viau) :</strong> Travailler sur la valeur perçue, la contrôlabilité et le sentiment de compétence.</li><li><strong>Innovation Pédagogique Argumentée :</strong> Innover uniquement si cela améliore l'apprentissage réel.</li>
+</ul>
+<div style="margin-top:auto"><span class="concept-tag">Tricot (2017)</span> <span class="concept-tag">Charge cognitive</span> <span class="concept-tag">Motivation (Viau)</span> <span class="concept-tag">VAE IPEF-ENS</span> </div>
+</div>
+
+<div class="col" style="left:990px;top:260px">
+<h3>Ingénierie Centrée Apprenant</h3>
+<ul>
+<li><strong>Centration sur l'Apprenant :</strong> Concevoir les dispositifs à partir de l'activité réelle de l'étudiant.</li><li><strong>Réduction de la Surcharge :</strong> Optimiser la présentation des supports pour faciliter l'attention.</li><li><strong>Synthèse dans la VAE IPEF-ENS :</strong> Cœur théorique mobilisé dans le mémoire de VAE Master (2026).</li>
+</ul>
+</div>
+
+<div class="footbar">
+<button class="pill prev" data-nav="-1">← Précédent</button>
+<span></span>
+</div>
+</section>
+
+</div>
+</div>
+
+<div id="search-modal" hidden>
+<div class="search-box">
+<h2>🔍 Recherche par mots clés dans le portfolio</h2>
+<input type="text" id="sq" placeholder="Ex: Moodle, Biggs, Basque, oral, alignement...">
+<div class="search-results" id="sres"></div>
+<button class="pill" style="margin-top:20px;width:100%;height:50px;font-size:20px;background:var(--line);color:var(--n)" id="sclose">Fermer la recherche</button>
+</div>
+</div>
+
+<script>
+const deck = document.getElementById('deck');
+const sections = {};
+document.querySelectorAll('.slide').forEach(s => { sections[+s.dataset.index] = s; });
+let current = 0;
+
+function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+
+function show(i) {
+    if (!sections[i]) return;
+    Object.keys(sections).forEach(k => sections[k].classList.toggle('active', +k === i));
+    current = i;
+    window.scrollTo(0, 0);
+}
+
+function go(t) {
+    const modal = document.getElementById('search-modal');
+    if (modal) modal.hidden = true;
+    show(t);
+}
+
+document.addEventListener('click', e => {
+    const el = e.target.closest('[data-go],[data-mini],[data-nav]');
+    if (!el) return;
+    if (el.dataset.go !== undefined) { go(parseInt(el.dataset.go, 10)); return; }
+    if (el.dataset.mini !== undefined) { go(12 + 3 * parseInt(el.dataset.mini, 10)); return; }
+    if (el.dataset.nav !== undefined) {
+        const step = parseInt(el.dataset.nav, 10);
+        const j = Math.floor((current - 12) / 3);
+        const target = current + step;
+        if (target >= 12 + 3 * j && target < 12 + 3 * j + 3) show(target);
+    }
+});
+
+document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'Backspace' || e.key === 'Escape' || e.key.startsWith('Arrow')) { e.preventDefault(); }
+});
+
+const indexData = [{"i": 12, "label": "Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) 1/3", "text": "Enseignement Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) Contexte, Constat & Rupture Ingénierique Orientations Didactiques & Concepts Clés Approche programme (Prégent 2009) CECRL (2001) Alignement pédagogique (Biggs 1996)"}, {"i": 13, "label": "Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) 2/3", "text": "Enseignement Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) Reconfiguration des Contenus & Transversalité Scénarisation, Mutualisation & Espaces Moodle Transversalité Grammaire en contexte Mutualisation Moodle Autonomie"}, {"i": 14, "label": "Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) 3/3", "text": "Enseignement Programme pédagogique du DUEF A2 fondé sur les compétences à communiquer (approche programme) Évaluation, Alignement & Équité (MCC) Régulation, Bilan & Posture de Coordination Évaluation critériée Docimologie Régulation collégiale Coordination"}, {"i": 15, "label": "Scénarisation des séances et des séquences : trame méthodique repère 1/3", "text": "Enseignement Scénarisation des séances et des séquences : trame méthodique repère Ancrage Théorique & Principes Didactiques Les 3 Phasages Didactiques de la TMR Trame Méthodique Repère (Laurens 2010) Unité didactique Démarche inductive"}, {"i": 16, "label": "Scénarisation des séances et des séquences : trame méthodique repère 2/3", "text": "Enseignement Scénarisation des séances et des séquences : trame méthodique repère Ingénierie des Consignes & Guidage Transposition Numérique & Scénarisation Moodle Charge cognitive (Tricot 2017) Étayage Médiatisation Moodle Hybridation"}, {"i": 17, "label": "Scénarisation des séances et des séquences : trame méthodique repère 3/3", "text": "Enseignement Scénarisation des séances et des séquences : trame méthodique repère Régulation en Classe & Pratique Réflexive Autonomisation, Agentivité & Capitalisation Praticien réflexif (Schön 1983) Métacognition Agentivité Capitalisation"}, {"i": 18, "label": "Concertation avec les équipes pour faire évoluer les dossiers de cours 1/3", "text": "Enseignement Concertation avec les équipes pour faire évoluer les dossiers de cours Cadre organisationnel, équipe composite & planification Ingénierie du Travail Concerté & Calendrier Équipe pluri-statutaire Approche programme Rétroplanning concerté"}, {"i": 19, "label": "Concertation avec les équipes pour faire évoluer les dossiers de cours 2/3", "text": "Enseignement Concertation avec les équipes pour faire évoluer les dossiers de cours Actualisation des Contenus & Choix Didactiques Médiatisation & Espaces Collaboratifs Moodle Documents authentiques Alignement didactique Mutualisation Moodle"}, {"i": 20, "label": "Concertation avec les équipes pour faire évoluer les dossiers de cours 3/3", "text": "Enseignement Concertation avec les équipes pour faire évoluer les dossiers de cours Réunions de Bilan « à Chaud » & Analyse d'Impact Capitalisation, Pérennisation & Posture d'Ingénieur Bilans à chaud Pratique réflexive (Schön) Amélioration continue"}, {"i": 21, "label": "Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) 1/3", "text": "Formation de formateurs Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) Ingénierie de formation INSPÉ & Mention PIF Parcours Enseigner à l'étranger & DIDALAP Master MEEF / PIF Didactique du FLE/FOS Professionnalisation"}, {"i": 22, "label": "Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) 2/3", "text": "Formation de formateurs Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) Direction & Encadrement de Mémoires Jurys de Soutenance & Posture de Chercheur Encadrement recherche Méthodologie mémoire Praticien-chercheur"}, {"i": 23, "label": "Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) 3/3", "text": "Formation de formateurs Interventions en Master MEEF à l'INSPÉ (PIF, Enseigner à l'étranger, DIDALAP) Suivi des Stages de Terrain & Immersion Évaluation des Compétences & Transfert Alternance intégrative Évaluation des stages Transfert de compétences"}, {"i": 24, "label": "Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité 1/3", "text": "Formation de formateurs Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité Posture d'Animation & Espace Tiers Cadre Théorique du Praticien Réflexif (Schön) Praticien réflexif (Schön 1983) Analyse de pratiques Travail réel"}, {"i": 25, "label": "Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité 2/3", "text": "Formation de formateurs Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité Outillage Didactique & Co-construction Réduction des Écarts & Équité d'Évaluation Harmonisation Co-construction Équité d'évaluation"}, {"i": 26, "label": "Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité 3/3", "text": "Formation de formateurs Harmonisation des pratiques entre unités d'enseignement ; développement de la réflexivité Développement de la Métacognition Évaluation d'Impact sur les Pratiques Métacognition Gestes professionnels Évaluation d'impact"}, {"i": 27, "label": "Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE 1/3", "text": "Formation de formateurs Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE Formateur Habilité FEI (DELF-DALF) Standardisation, Docimologie & CECRL Habilitation FEI Docimologie CECRL (2020) Standardisation"}, {"i": 28, "label": "Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE 2/3", "text": "Formation de formateurs Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE Formation de Tuteurs à Distance (PROFLE) Dispositifs Internationaux (CNED) Dispositif PROFLE CNED Tutorat international Ingénierie FOAD"}, {"i": 29, "label": "Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE 3/3", "text": "Formation de formateurs Habilitation à former les examinateurs-correcteurs DELF-DALF ; formation de tuteurs PROFLE Assurance Qualité & Pérennité du Vivier Expertise Certificative Internationale Assurance qualité Expertise certificative Pérennisation"}, {"i": 30, "label": "Alignement pédagogique (Biggs) et Taxonomie de Bloom 1/3", "text": "Évaluation Alignement pédagogique (Biggs) et Taxonomie de Bloom Modèle de l'Alignement Pédagogique (Biggs) Rupture avec l'Évaluation Piège & AAV Alignement pédagogique (Biggs 1996) AAV Évaluation authentique"}, {"i": 31, "label": "Alignement pédagogique (Biggs) et Taxonomie de Bloom 2/3", "text": "Évaluation Alignement pédagogique (Biggs) et Taxonomie de Bloom Opérationnalisation par la Taxonomie de Bloom Calibrage Cognitivement Gradué (CECRL) Taxonomie de Bloom Niveaux cognitifs Calibrage CECRL"}, {"i": 32, "label": "Alignement pédagogique (Biggs) et Taxonomie de Bloom 3/3", "text": "Évaluation Alignement pédagogique (Biggs) et Taxonomie de Bloom Continuum Évaluatif (Formatif vs Sommatif) Feedback Régulateur & Réduction de l'Anxiété Évaluation formative Feedback régulateur Continuum évaluatif"}, {"i": 33, "label": "Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 1/3", "text": "Évaluation Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 Passage de l'Évaluation Globale aux Grilles Critériées Intégration du CECRL 2020 (Médiation & Interaction) Grilles critériées CECRL 2020 Médiation & Interaction"}, {"i": 34, "label": "Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 2/3", "text": "Évaluation Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 Explicitation des Critères & Docimologie Transparence & Équité envers les Apprenants Docimologie Biais d'évaluation Transparence & Équité"}, {"i": 35, "label": "Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 3/3", "text": "Évaluation Grilles d'évaluation de l'oral du DUEF A2 : versions 2014 et 2023 Sessions de Double Correction & Harmonisation Ajustement Continu & Bilans de Session Double correction Harmonisation Amélioration continue"}, {"i": 36, "label": "Expertise FEI : TCF, DELF-DALF et ingénierie de test 1/3", "text": "Évaluation Expertise FEI : TCF, DELF-DALF et ingénierie de test Conception d'Items pour le TCF (FEI) Cahiers des Charges Psychométriques & Étalonnage Conception d'items TCF / FEI Psychométrie Étalonnage CECRL"}, {"i": 37, "label": "Expertise FEI : TCF, DELF-DALF et ingénierie de test 2/3", "text": "Évaluation Expertise FEI : TCF, DELF-DALF et ingénierie de test Chef d'Équipe de Rédacteurs FEI Assurance Qualité, Validité & Fidélité Chef d'équipe FEI Validité & Fidélité Assurance qualité"}, {"i": 38, "label": "Expertise FEI : TCF, DELF-DALF et ingénierie de test 3/3", "text": "Évaluation Expertise FEI : TCF, DELF-DALF et ingénierie de test Responsabilité du Centre d'Examen UT2J Pilotage Institutionnel & Jurys Responsable centre d'examen DELF-DALF Gestion de jurys"}, {"i": 39, "label": "Relais MIN / Moodle (Iris) et autonomisation des collègues 1/3", "text": "Tutorat méthodologique Relais MIN / Moodle (Iris) et autonomisation des collègues Posture de RUN & Relais MIN Sens Didactique du Numérique RUN Relais MIN / UT2J Valeur ajoutée numérique"}, {"i": 40, "label": "Relais MIN / Moodle (Iris) et autonomisation des collègues 2/3", "text": "Tutorat méthodologique Relais MIN / Moodle (Iris) et autonomisation des collègues Accompagnement « Côte à Côte » Pédagogie du Faire-Faire & Autonomie Accompagnement côte à côte Autonomisation Posture non substitutive"}, {"i": 41, "label": "Relais MIN / Moodle (Iris) et autonomisation des collègues 3/3", "text": "Tutorat méthodologique Relais MIN / Moodle (Iris) et autonomisation des collègues Ergonomie Pédagogique Moodle Structuration & Réduction de la Charge Cognitive Ergonomie pédagogique Charge cognitive (Tricot) Moodle / Iris"}, {"i": 42, "label": "Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE 1/3", "text": "Tutorat méthodologique Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE Accompagnement des Étudiants à Distance Les 4 Dimensions du Suivi Tuteur Tutorat à distance CNED / UGA Suivi multidimensionnel"}, {"i": 43, "label": "Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE 2/3", "text": "Tutorat méthodologique Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE Prévention de la Rupture & Isolement Feedback Régulier & Motivation Persévérance Prévention du décrochage Feedback motivationnel"}, {"i": 44, "label": "Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE 3/3", "text": "Tutorat méthodologique Tutorat méthodologique au CNED (2008-2017) : soutien auprès des étudiants à distance DU, M1 et M2 FLE Capitalisation des Postures d'Ingénierie FOAD Médiation Numérique Asynchrone FOAD Présence à distance Capitalisation FOAD"}, {"i": 45, "label": "Hybridation, H5P et usages critiques de l'IA générative 1/3", "text": "Tutorat méthodologique Hybridation, H5P et usages critiques de l'IA générative Bascule à Distance d'Urgence Résilience & Pérennisation Hybride Continuité pédagogique Hybridation d'urgence Résilience numérique"}, {"i": 46, "label": "Hybridation, H5P et usages critiques de l'IA générative 2/3", "text": "Tutorat méthodologique Hybridation, H5P et usages critiques de l'IA générative Médiatisation Enrichie H5P Auto-apprentissage & Interactivity Modules H5P Interactivité Auto-évaluation"}, {"i": 47, "label": "Hybridation, H5P et usages critiques de l'IA générative 3/3", "text": "Tutorat méthodologique Hybridation, H5P et usages critiques de l'IA générative Accompagnement face à l'IA Générative Rénovation des Évaluations & Éthique IA générative Éthique académique Rénovation des évaluations"}, {"i": 48, "label": "Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 1/3", "text": "Ingénierie de formation Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 Architecture du Dispositif Hybride Ingénierie du Partenariat International Ingénierie internationale Mineure FLE hybride Al-Quds Open"}, {"i": 49, "label": "Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 2/3", "text": "Ingénierie de formation Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 Formation des Conceptrices & Techniciens Transfert de Compétences & Autonomie Locale Transfert de compétences Formation d'acteurs Autonomie locale"}, {"i": 50, "label": "Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 3/3", "text": "Ingénierie de formation Mineure FLE hybride, Université Al-Quds Open (Palestine), 2014-2017 Déploiement & Évaluation d'Impact Pérennisation de la Coopération Évaluation d'impact Pérennisation Rayonnement international"}, {"i": 51, "label": "Programme Lund (Suède) : maquette sur mesure, validation par les instances 1/3", "text": "Ingénierie de formation Programme Lund (Suède) : maquette sur mesure, validation par les instances Ingénierie du Sur-Mesure Académique Concertation & Alignement ECTS Sur-mesure académique Université de Lund Crédits ECTS"}, {"i": 52, "label": "Programme Lund (Suède) : maquette sur mesure, validation par les instances 2/3", "text": "Ingénierie de formation Programme Lund (Suède) : maquette sur mesure, validation par les instances Circuit d'Accréditation Institutionnelle Validation CFVU / CA UT2J Gouvernance universitaire Accréditation CFVU/CA Convention internationale"}, {"i": 53, "label": "Programme Lund (Suède) : maquette sur mesure, validation par les instances 3/3", "text": "Ingénierie de formation Programme Lund (Suède) : maquette sur mesure, validation par les instances Déploiement & Première Promotion 2023 Bilan Qualité & Mobilité Entrante Gestion de cohorte Assurance qualité Mobilité entrante"}, {"i": 54, "label": "Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) 1/3", "text": "Ingénierie de formation Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) Dispositif Propédeutique SHS Acculturation Méthodologique & MTU Propédeutique SHS Programme Malaisie Acculturation MTU"}, {"i": 55, "label": "Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) 2/3", "text": "Ingénierie de formation Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) Direction Pédagogique Pluridisciplinaire Concertation FLE & Enseignants-Chercheurs Pluridisciplinarité Dialogue inter-composantes Trèfle (2006)"}, {"i": 56, "label": "Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) 3/3", "text": "Ingénierie de formation Programmes Malaisie et Classe Internationale SHS ; création de Trèfle (2006) Mesure de la Réussite Étudiante Capitalisation & Modèle Transférable Réussite étudiante Suivi de cohorte Modèle transférable"}, {"i": 57, "label": "Accompagnement des MCF néo-entrants / stagiaires 1/3", "text": "Conseil pédagogique Accompagnement des MCF néo-entrants / stagiaires Posture d'Accompagnateur (Conseiller UT2J) Tiers de Confiance & Écoute Active Conseiller pédagogique UT2J Tiers de confiance Posture non évaluative"}, {"i": 58, "label": "Accompagnement des MCF néo-entrants / stagiaires 2/3", "text": "Conseil pédagogique Accompagnement des MCF néo-entrants / stagiaires Diagnostic des Besoins de Formation Référentiel des 10 Compétences EC (UCLouvain) Analyse des besoins 10 compétences EC (UCLouvain) Parcours individuel"}, {"i": 59, "label": "Accompagnement des MCF néo-entrants / stagiaires 3/3", "text": "Conseil pédagogique Accompagnement des MCF néo-entrants / stagiaires Soutien à la Transition de Carrière Analyse Réflexive & Retours d'Observation Identité professionnelle Retours d'observation Équilibre recherche/enseignement"}, {"i": 60, "label": "Veille sur l'Approche Par Compétences (APC) et Réseau RAP 1/3", "text": "Conseil pédagogique Veille sur l'Approche Par Compétences (APC) et Réseau RAP Réseau RAP (Accompagnateurs Pédagogiques) Veille Régionale & Newsletter RAP Réseau RAP Communauté de pratique Veille pédagogique"}, {"i": 61, "label": "Veille sur l'Approche Par Compétences (APC) et Réseau RAP 2/3", "text": "Conseil pédagogique Veille sur l'Approche Par Compétences (APC) et Réseau RAP Acculturation à l'APC dans le Supérieur Rénovation des Diplômes & Acquis d'Apprentissage Approche Par Compétences (APC) Acquis d'Apprentissage Visés Rénovation de diplômes"}, {"i": 62, "label": "Veille sur l'Approche Par Compétences (APC) et Réseau RAP 3/3", "text": "Conseil pédagogique Veille sur l'Approche Par Compétences (APC) et Réseau RAP Transformation des Pratiques Universitaires Conseil Stratégique d'Établissement Transformation universitaire Flexibilisation Conseil stratégique"}, {"i": 63, "label": "Analyse de pratiques et concepts universitaires 1/3", "text": "Conseil pédagogique Analyse de pratiques et concepts universitaires Ateliers d'Analyse de Pratiques (APP) Travail Réel & Clinique de l'Activité (Clot) Analyse de Pratiques Professionnelles (APP) Travail réel (Clot 1999) Clinique de l'activité"}, {"i": 64, "label": "Analyse de pratiques et concepts universitaires 2/3", "text": "Conseil pédagogique Analyse de pratiques et concepts universitaires Ludo-pédagogie & Serious Games (« L'Antidote ») Ancrage Mémoriel & Formations SiUP Ludo-pédagogie Serious Game « L'Antidote » Ancrage mémoriel"}, {"i": 65, "label": "Analyse de pratiques et concepts universitaires 3/3", "text": "Conseil pédagogique Analyse de pratiques et concepts universitaires Bilan d'Impact du Conseil Pédagogique Évaluation Qualitative & Pérennité Bilan d'impact Pérennisation du conseil VAE Master IPEF-ENS"}, {"i": 66, "label": "Grilles critériées, alignement pédagogique et posture réflexive 1/3", "text": "Analyse de pratiques Grilles critériées, alignement pédagogique et posture réflexive Alignement Pédagogique & Évaluation Critériée Transparence & Équité Alignement pédagogique Grilles critériées Équité"}, {"i": 67, "label": "Grilles critériées, alignement pédagogique et posture réflexive 2/3", "text": "Analyse de pratiques Grilles critériées, alignement pédagogique et posture réflexive Formation « Évaluer à l'ère de l'IA » (SiUP 2026) Rénovation des Épreuves & Intégrité SiUP 2026 Évaluer à l'ère de l'IA Rénovation docimologique"}, {"i": 68, "label": "Grilles critériées, alignement pédagogique et posture réflexive 3/3", "text": "Analyse de pratiques Grilles critériées, alignement pédagogique et posture réflexive Perspectives d'Accompagnement Réflexif Posture d'Accompagnateur Réflexif Analyse de pratiques Développement professionnel Qualité"}, {"i": 69, "label": "Solutions EdTech : Moodle, H5P et IA générative 1/3", "text": "Les solutions EdTech Solutions EdTech : Moodle, H5P et IA générative Référent Usages Numériques (Moodle, H5P) Valeur Ajoutée Pédagogique EdTech Moodle / Iris H5P Valeur ajoutée"}, {"i": 70, "label": "Solutions EdTech : Moodle, H5P et IA générative 2/3", "text": "Les solutions EdTech Solutions EdTech : Moodle, H5P et IA générative Concevoir un Programme avec l'IA (INSPÉ) Posture Critiques & Questionnement Didactique IA à l'INSPÉ Master Didalap Prompt engineering Esprit critique"}, {"i": 71, "label": "Solutions EdTech : Moodle, H5P et IA générative 3/3", "text": "Les solutions EdTech Solutions EdTech : Moodle, H5P et IA générative Veille Technologique & Outils Émergents Éthique & Accompagnement au Changement Veille EdTech IA multimodale Éthique numérique"}, {"i": 72, "label": "Concepts et théories clés de la pédagogie universitaire 1/3", "text": "Les concepts de la pédagogie de l'enseignement supérieur Concepts et théories clés de la pédagogie universitaire Serious Game « University of Utopia » (SiUP) Détour Ludique & Modélisation University of Utopia SiUP 2022 Serious Game Modélisation"}, {"i": 73, "label": "Concepts et théories clés de la pédagogie universitaire 2/3", "text": "Les concepts de la pédagogie de l'enseignement supérieur Concepts et théories clés de la pédagogie universitaire Référentiel des 10 Compétences EC (UCLouvain) Professionnalisation des Enseignants 10 compétences UCLouvain Référentiel EC Professionnalisation"}, {"i": 74, "label": "Concepts et théories clés de la pédagogie universitaire 3/3", "text": "Les concepts de la pédagogie de l'enseignement supérieur Concepts et théories clés de la pédagogie universitaire Charge Cognitive, Motivation & Innovation (Tricot) Ingénierie Centrée Apprenant Tricot (2017) Charge cognitive Motivation (Viau) VAE IPEF-ENS"}];
+
+const sopen = document.getElementById('sopen');
+const sclose = document.getElementById('sclose');
+const smodal = document.getElementById('search-modal');
+const sq = document.getElementById('sq');
+const sres = document.getElementById('sres');
+
+sopen.addEventListener('click', () => { smodal.hidden = false; sq.value = ''; sres.innerHTML = ''; sq.focus(); });
+sclose.addEventListener('click', () => { smodal.hidden = true; });
+
+sq.addEventListener('input', () => {
+    const val = sq.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    if (val.length < 2) { sres.innerHTML = ''; return; }
+    const matches = indexData.filter(item => item.text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(val));
+    sres.innerHTML = matches.map(m => `
+        <div class="search-item" data-idx="${m.i}">
+            <h4>${m.label}</h4>
+            <p>${m.text.substring(0, 120)}...</p>
         </div>
-    </header>
+    `).join('');
+});
 
-    <div class="container">
-
-        <!-- Section Posture -->
-        <section>
-            <h2 class="section-title">💡 Ma Posture Professionnelle</h2>
-            <div class="posture-box">
-                « J'envisage l'ingénierie pédagogique non comme une simple production de supports, mais comme un accompagnement réflexif et stratégique au service des enseignants-chercheurs et de la qualité des formations. Mon travail s'articule autour de trois piliers fondamentaux : l'approche par compétences (APC), l'intégrité académique et l'hybridation raisonnée des enseignements. »
-            </div>
-        </section>
-
-        <!-- Section Focus Expériences -->
-        <section>
-            <h2 class="section-title">🎯 Focus Expériences</h2>
-            <p style="margin-bottom: 20px; color: var(--text-muted);">Explorez mes trois domaines majeurs d'intervention à travers les onglets ci-dessous :</p>
-            
-            <div class="tabs-nav">
-                <button class="tab-btn active" onclick="switchTab('tab1', this)">01. Programme Lund (Coopération Intl.)</button>
-                <button class="tab-btn" onclick="switchTab('tab2', this)">02. Posture MCF (Nouveaux Enseignants)</button>
-                <button class="tab-btn" onclick="switchTab('tab3', this)">03. Docimologie & Grilles Critériées</button>
-            </div>
-
-            <!-- Tab 1 -->
-            <div id="tab1" class="tab-content active">
-                <div class="exp-card">
-                    <div class="exp-title">Ingénierie de Formation Internationale — Université de Lund (Suède)</div>
-                    <div class="exp-meta">Conception & Alignement Pédagogique | Coopération Européenne</div>
-                    <p>Dans le cadre du partenariat avec l'Université de Lund, j'ai piloté la conception de modules d'enseignement combinant enseignement synchrone à distance, ateliers réflexifs en présentiel et évaluation critériée des productions d'étudiants internationaux.</p>
-                </div>
-            </div>
-
-            <!-- Tab 2 -->
-            <div id="tab2" class="tab-content">
-                <div class="exp-card">
-                    <div class="exp-title">Accompagnement des Nouveaux Maîtres de Conférences (MCF)</div>
-                    <div class="exp-meta">Développement Professionnel Enseignant | INSPÉ & UT2J</div>
-                    <p>Mise en place de dispositifs d'accompagnement à la pédagogie universitaire pour les nouveaux enseignants-chercheurs : ateliers sur le sentiment d'efficacité personnelle (SEP), l'analyse des pratiques d'enseignement et l'alignement pédagogique de Biggs.</p>
-                </div>
-            </div>
-
-            <!-- Tab 3 -->
-            <div id="tab3" class="tab-content">
-                <div class="exp-card">
-                    <div class="exp-title">Évolution des Grilles Critériées (2014 vs 2023)</div>
-                    <div class="exp-meta">Docimologie & Intégrité Académique</div>
-                    <p>Analyse comparative et refonte des dispositifs d'évaluation des compétences pour répondre aux nouveaux enjeux docimologiques et à l'émergence des outils d'IA générative.</p>
-                    
-                    <table class="comparison-table">
-                        <thead>
-                            <tr>
-                                <th>Critères</th>
-                                <th>Grille 2014 (Traditionnelle)</th>
-                                <th>Grille 2023 (Refondue APC & IA)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th>Objet d'évaluation</th>
-                                <td>Restitution de connaissances & conformité formelle.</td>
-                                <td>Démarche réflexive, analyse critique et métacognition.</td>
-                            </tr>
-                            <tr>
-                                <th>Intégrité & Outils</th>
-                                <td>Focalisation sur le contrôle du plagiat textuel.</td>
-                                <td>Intégration transparente des IA et explicitation du process.</td>
-                            </tr>
-                            <tr>
-                                <th>Format des feedbacks</th>
-                                <td>Note globale et commentaires marginaux postérieurs.</td>
-                                <td>Évaluation formative continue & auto-évaluation critériée.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section Simulateur d'Atelier -->
-        <section>
-            <h2 class="section-title">🧪 Atelier Concepts Universitaires — Dilemme réflexif</h2>
-            <div class="simulator-box">
-                <div class="sim-question">
-                    <strong>Mise en situation :</strong> Un groupe d'enseignants-chercheurs souhaite transformer son cours magistral traditionnel de 1ère année en un dispositif hybride orienté compétences. Quelle démarche d'accompagnement privilégiez-vous en priorité ?
-                </div>
-                <div class="sim-options">
-                    <button class="sim-opt-btn" onclick="showFeedback(1)">
-                        A. Proposer immédiatement une prise en main des outils numériques (Moodle, H5P, Quiz).
-                    </button>
-                    <button class="sim-opt-btn" onclick="showFeedback(2)">
-                        B. Organiser un atelier d'alignement pédagogique (Définition des acquis d'apprentissage visés & situations d'évaluation).
-                    </button>
-                    <button class="sim-opt-btn" onclick="showFeedback(3)">
-                        C. Rédiger à leur place la nouvelle maquette de cours et la leur soumettre pour validation.
-                    </button>
-                </div>
-                <div id="simFeedback" class="sim-feedback"></div>
-            </div>
-        </section>
-
-        <footer>
-            <p>© 2026 Charles DELIERRE — Portfolio d'Expertise en Pédagogie Universitaire | Propulsé par GitHub Pages</p>
-        </footer>
-
-    </div>
-
-    <script>
-        function switchTab(tabId, btn) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        function showFeedback(option) {
-            const fb = document.getElementById('simFeedback');
-            fb.style.display = 'block';
-            if(option === 1) {
-                fb.innerHTML = "<strong>Analyse réflexive (Option A) :</strong> L'entrée par l'outil technique sans réflexion préalable sur les objectifs d'apprentissage risque de créer de la technophilie éphémère sans réelle transformation pédagogique. L'ingénierie précède la technique.";
-            } else if(option === 2) {
-                fb.innerHTML = "<strong>Analyse réflexive (Option B — Choix recommandé) :</strong> C'est le cœur de l'ingénierie pédagogique (alignement pédagogique de Biggs). Clarifier d'abord les acquis d'apprentissage (AAV) et les modalités d'évaluation garantit la pertinence du dispositif d'hybridation ultérieur.";
-            } else if(option === 3) {
-                fb.innerHTML = "<strong>Analyse réflexive (Option C) :</strong> Faire 'à la place de' nuit à l'appropriation et au sentiment d'efficacité personnelle (SEP) des enseignants-chercheurs. La posture d'accompagnateur privilégie la co-construction et le développement professionnel.";
-            }
-        }
-    </script>
+sres.addEventListener('click', e => {
+    const item = e.target.closest('.search-item');
+    if (item) {
+        const idx = parseInt(item.dataset.idx, 10);
+        smodal.hidden = true;
+        show(idx);
+    }
+});
+</script>
 </body>
 </html>
