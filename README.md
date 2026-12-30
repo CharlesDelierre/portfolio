@@ -10,7 +10,7 @@ Ce dépôt contient le code source complet du portfolio interactif de **Charles 
 
 ## Procédure de mise à jour sur GitHub Pages
 
-1. Téléchargez et dézippez l'archive `portfolio-charles-delierre-github-pages-v3.zip`.
+1. Téléchargez et dézippez l'archive `portfolio-charles-delierre-github-pages-v4.zip`.
 2. Allez sur votre dépôt GitHub (`https://github.com/<votre-pseudo>/<nom-du-depot>`).
 3. Cliquez sur **Add file** > **Upload files**.
 4. Glissez-déposez les deux fichiers (`index.html` et `README.md`) dans la zone de téléversement.
